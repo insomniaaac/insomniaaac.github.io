@@ -1004,63 +1004,6 @@ time,
   gap: clamp(26px, 5vw, 70px);
 }
 
-.talk-section {
-  align-items: start;
-}
-
-.talk-list {
-  min-width: 0;
-}
-
-.talk-item {
-  display: grid;
-  grid-template-columns: 92px minmax(0, 1fr) auto;
-  gap: 20px;
-  align-items: baseline;
-  min-width: 0;
-  padding: 18px 0;
-}
-
-.talk-item time {
-  color: var(--muted);
-  font-family: "Avenir Next", "Optima", sans-serif;
-  font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-}
-
-.talk-copy h3 {
-  margin: 0 0 4px;
-  font-size: 1.05rem;
-  line-height: 1.35;
-  letter-spacing: -0.012em;
-}
-
-.talk-copy p {
-  margin: 0;
-  color: var(--muted);
-  font-size: 0.9rem;
-}
-
-.talk-slides {
-  padding: 5px 10px;
-  color: var(--accent);
-  font-family: "Avenir Next", "Optima", sans-serif;
-  font-size: 0.68rem;
-  font-weight: 800;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  transition: border-color 160ms ease, background-color 160ms ease;
-}
-
-.talk-slides:hover {
-  background: var(--paper);
-  border-color: var(--accent);
-}
-
 .timeline {
   display: grid;
   gap: 18px;
@@ -1264,9 +1207,7 @@ time,
   .news-list,
   .timeline,
   .compact-papers,
-  .research-continuum,
-  .talk-list,
-  .talk-copy {
+  .research-continuum {
     width: 100%;
     max-width: 100%;
   }
@@ -1275,8 +1216,6 @@ time,
   .intro-copy p,
   .authors,
   .paper h3,
-  .talk-copy h3,
-  .talk-copy p,
   .compact-papers h3,
   .compact-papers p {
     overflow-wrap: anywhere;
@@ -1295,21 +1234,6 @@ time,
   .paper {
     grid-template-columns: 1fr;
     gap: 10px;
-  }
-
-  .talk-item {
-    grid-template-columns: 1fr auto;
-    gap: 8px 14px;
-  }
-
-  .talk-copy {
-    grid-column: 1 / -1;
-    grid-row: 2;
-  }
-
-  .talk-slides {
-    grid-column: 2;
-    grid-row: 1;
   }
 
   .paper-thumb {
