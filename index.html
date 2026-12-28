@@ -1,80 +1,151 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta
-      name="description"
-      content="Qi Xu studies multimodal large language models for video understanding, spatio-temporal reasoning, and multimodal post-training."
-    >
-    <title>Qi Xu</title>
-    <link rel="icon" type="image/png" href="assets/favicon.png">
-    <link rel="apple-touch-icon" href="assets/favicon.png">
-    <link rel="stylesheet" href="styles.css">
-  </head>
-  <body>
-    <div class="scroll-progress" aria-hidden="true"><span></span></div>
-    <header class="site-header">
-      <a class="brand" href="#top">Qi Xu</a>
-      <nav aria-label="Primary navigation">
-        <a href="#biography">Experience</a>
-        <a href="#research">Research</a>
-        <a href="#publications">Publications</a>
-        <a href="#contact">Contact</a>
-      </nav>
-    </header>
-
-    <main class="page" id="top">
-      <section class="intro section">
-        <div class="intro-copy">
-          <h1>Qi Xu <span class="native-name">徐淇</span></h1>
-          <p class="lead">
-            My research focuses on <strong>multimodal large language models for
-            video understanding and spatio-temporal reasoning</strong>.
-          </p>
-          <p>
-            I am a PhD student at Westlake University, advised by
-            <a href="https://ethliup.github.io/">Peidong Liu</a>. I work on multimodal
-            data construction, <strong>SFT/RL post-training</strong>, and
-            evidence-grounded evaluation, with applications in temporal grounding
-            and embodied captioning.
-          </p>
-          <div class="link-row" aria-label="Profile links">
-            <a href="mailto:insomniaaac@qq.com">Email</a>
-            <a href="https://github.com/insomniaaac">GitHub</a>
-            <a href="assets/qixu-cv.pdf">CV</a>
-            <a href="https://scholar.google.com/citations?user=iR92lkAAAAAJ">Google Scholar</a>
-          </div>
-        </div>
-
-        <aside class="profile-portrait">
-          <img src="assets/avatar.jpg" alt="Qi Xu portrait">
-        </aside>
-      </section>
-
-      <section class="section compact-section" id="biography" aria-labelledby="biography-title">
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Qi Xu studies video understanding, spatial reasoning and multimodal post-training at Westlake University.">
+<title>Multimodal research · Qi Xu</title>
+<link rel="icon" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/favicon.png">
+<link rel="stylesheet" href="/styles.css">
+<script defer src="/labs.js"></script>
+<script defer src="/cat.js"></script><script defer src="/museum.js"></script>
+</head>
+<body id="top" class="portfolio">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap head">
+<a class="brand" href="/#top" aria-label="Qi Xu home"><svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true"><path d="M5 20 6 5 16 12Q20 11 24 12L34 5 35 21Q36 34 20 35 4 34 5 20Z" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M14 20v4m12-4v4m-8 2 2 2 2-2" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>Qi Xu</a>
+<nav aria-label="Main"><a href="/#research">Research</a><a href="/#play">Play</a><a href="/blog/">Writing</a><a href="/#biography">About</a><a href="/#contact">Contact</a></nav>
+<a class="cv" href="/assets/qixu-cv.pdf">CV ↗</a>
+<button class="menu" aria-expanded="false" aria-label="Toggle navigation">☰</button>
+</div></header>
+<script>const menu=document.querySelector('.menu');function navState(show){menu.setAttribute('aria-expanded',show);document.querySelector('nav').classList.toggle('open',show)}
+menu.onclick=()=>navState(menu.getAttribute('aria-expanded')!=='true');document.querySelector('nav').onclick=()=>navState(false);document.addEventListener('keydown',e=>{if(e.key==='Escape')navState(false)})</script>
+<main id="main"><section id="space" aria-label="Introduction">
+  <div class="sky" aria-hidden="true"></div>
+  <div class="wrap observatory">
+    <div class="intro">
+      <p class="affiliation"><i></i>Westlake University <span>·</span> rednote dots</p>
+      <h1>Qi Xu <small lang="zh">徐淇</small></h1>
+      <p class="vision">Towards general intelligence<br> for the <em>physical world.</em></p>
+      <p class="bio">I’m a PhD student advised by <a href="https://ethliup.github.io/">Peidong Liu</a>. I study how models understand 3D scenes and events in video, and how post-training brings these skills together.</p>
+      <div class="actions"><a class="enter" href="#research">Explore research <b>↓</b></a><a href="/#publications">All papers ↗</a></div>
+    </div>
+    <div class="sculpture">
+      <div class="orbit" aria-hidden="true"></div>
+      <canvas id="kitten" tabindex="0" aria-label="3D cat. Drag horizontally or use arrow keys to rotate. Home resets the camera."></canvas>
+      <div class="modes" role="group" aria-label="Representation"><button data-layer="0">Points</button><button data-layer="1">Parts</button><button data-layer="2">Tokens</button></div>
+      <div class="instructions"><output></output> <span>·</span> Drag to rotate <button id="reset-cat">Reset</button><button id="freeze">Pause</button></div>
+    </div>
+    <div class="legend"><span>01 / 03 &nbsp; Spatial perception</span><span>Cat study / Concept illustration · <a id="related" href="#work-siu3r">SIU3R ↗</a></span></div>
+  </div>
+</section>
+<section class="wrap gallery" id="research">
+  <p class="folio">02 / 03 &nbsp; Research gallery</p>
+  <div class="headline"><h2>Selected <em>works</em></h2><a href="#publications">Full index (09) ↓</a></div>
+  <div class="grid">
+    <a class="feature" href="#work-siu3r">
+      <div class="cover room"><div class="art"><i></i><i></i></div><strong>SIU3R</strong><small>01 &nbsp; / &nbsp; Reconstruction</small><b>↗</b></div>
+      <div class="credit">NeurIPS 2025 · Spotlight</div>
+      <h3>Can a model build a room and recognize what’s in it?</h3>
+    </a>
+    <a class="feature" href="#work-omtg">
+      <div class="cover film"><div class="art"><i></i><i></i><i></i></div><strong>OMTG</strong><small>02 &nbsp; / &nbsp; Time</small><b>↗</b></div>
+      <div class="credit">ICML 2026</div>
+      <h3>One query, many moments.</h3>
+    </a>
+    <a class="feature" href="#work-3drae">
+      <div class="cover views"><div class="art"><i></i><i></i><i></i></div><strong>3DRAE</strong><small>03 &nbsp; / &nbsp; Generation</small><b>↗</b></div>
+      <div class="credit">NeurIPS 2026</div>
+      <h3>A scene in 1,024 tokens.</h3>
+    </a>
+  </div>
+</section>
+<section id="play">
+ <div class="wrap play-grid">
+  <div><p class="folio">03 / 03 &nbsp; Experiment</p>
+   <h2>Did you catch <em>every bounce?</em></h2>
+   <p>Watch the ball and count each time it touches the floor. Then inspect the timeline to see what you missed.</p>
+   <a href="#work-omtg">Explore OMTG ↗</a></div>
+  <div class="game">
+   <div class="game-head"><span>Counting events</span><span>Illustration · 3.6 s</span></div>
+   <svg viewBox="0 0 600 228" class="court" aria-label="Illustrative ball bouncing on a floor" role="img">
+     <defs><radialGradient id="gold" cx=".34" cy=".24" r=".74"><stop stop-color="#fffde3"/><stop offset=".36" stop-color="#ffce7d"/><stop offset="1" stop-color="#ff6e4a"/></radialGradient></defs>
+     <path d="M0 199H600" stroke="#9395d2"/>
+     <ellipse id="shadow" cx="48" cy="201" rx="19" ry="4" fill="#ff9471"/>
+     <circle id="ball" cx="48" cy="27" r="17" fill="url(#gold)"/>
+     <g id="boxes"></g>
+   </svg>
+   <div class="timebar" aria-hidden="true"><i></i></div>
+   <div class="guess"><button class="start">▶ Play</button><span>Touches</span><button data-answer="2">2</button><button data-answer="3">3</button><button data-answer="4">4</button><button data-answer="5">5</button></div>
+   <div id="answer" aria-live="polite">Press play, then choose a count.</div>
+   <div class="evidence" hidden><label>Inspect the contacts<input aria-label="Time in experiment" type="range" min="0" max="360" value="0"></label><p>A timestamp gives the <em>when</em>. The box adds the <em>where</em>. <a href="#work-videozero">Try VideoZeroBench ↗</a></p></div>
+  </div>
+ </div>
+</section>
+<section class="wrap index" id="publications">
+ <p class="folio">Publications &nbsp; / &nbsp; 2025–27</p>
+ <div class="headline"><h2>Paper <em>index</em></h2><a href="https://scholar.google.com/citations?user=iR92lkAAAAAJ">Google Scholar ↗</a></div>
+ <p class="key">Select a title to explore the work. &nbsp; * Equal contribution &nbsp; † Corresponding author</p>
+ <div class="row" data-id="omtg"><a href="#work-omtg"><span>ICML 2026</span>Towards One-to-Many Temporal Grounding<i>↗</i></a><div class="paper-links">
+                <a href="https://insomniaaac.github.io/OMTG/">Project</a>
+                <a href="https://arxiv.org/abs/2606.06294">ArXiv</a>
+              <a href="/assets/teasers/omtg.png">Original teaser</a></div></div><div class="row" data-id="3drae"><a href="#work-3drae"><span>NeurIPS 2026</span>Any 3D Scene is Worth 1K Tokens: 3D-Grounded Representation for Scene Generation at Scale<i>↗</i></a><div class="paper-links">
+                <a href="https://wswdx.github.io/3DRAE">Project</a>
+                <a href="https://arxiv.org/abs/2604.11331">ArXiv</a>
+                <a href="https://github.com/WU-CVGL/3DRAE">Code</a>
+              <a href="/assets/teasers/3drae.mp4">Original teaser</a></div></div><div class="row" data-id="siu3r"><a href="#work-siu3r"><span>NeurIPS 2025</span>SIU3R: Simultaneous Scene Understanding and 3D Reconstruction Beyond Feature Alignment<i>↗</i></a><div class="paper-links">
+                <a href="https://insomniaaac.github.io/siu3r/">Project</a>
+                <a href="https://arxiv.org/abs/2507.02705">ArXiv</a>
+                <a href="https://github.com/WU-CVGL/SIU3R">Code</a>
+              <a href="/assets/teasers/siu3r.png">Original teaser</a></div></div><div class="row" data-id="videozero"><a href="#work-videozero"><span>ICLR 2027</span>VideoZeroBench: Probing the Limits of Video MLLMs with Spatio-Temporal Evidence Verification<i>↗</i></a><div class="paper-links">
+                <a href="https://marinero4972.github.io/projects/VideoZeroBench/">Project</a>
+                <a href="https://arxiv.org/abs/2604.01569">ArXiv</a>
+                <a href="https://github.com/marinero4972/VideoZeroBench">Code</a>
+              <a href="/assets/teasers/videozerobench.png">Original teaser</a></div></div><div class="row" data-id="watch"><a href="#work-watch"><span>arXiv 2026</span>Watch, Remember, Reason: Human-View Video Understanding with MLLMs<i>↗</i></a><div class="paper-links">
+                <a href="https://arxiv.org/abs/2606.07433">ArXiv</a>
+                <a href="https://github.com/marinero4972/Awesome-HumanView-VideoUnderstanding">GitHub</a>
+              <a href="/assets/teasers/watch_remember_rason.png">Original teaser</a></div></div><div class="row" data-id="hici"><a href="#work-hici"><span>ICML 2026</span>HiCI: Hierarchical Construction-Integration for Long-Context Attention<i>↗</i></a><div class="paper-links">
+                <a href="https://arxiv.org/abs/2603.20843">ArXiv</a>
+                <a href="https://github.com/zengxyyu/HiCI">Code</a>
+              <a href="/assets/teasers/hici.png">Original teaser</a></div></div><div class="row" data-id="supir"><a href="#work-supir"><span>ECCV 2026</span>SupIR-GS: Thermal Infrared Super-Resolution Novel View Synthesis with Imaging-Calibrated 3D Gaussian Splatting<i>↗</i></a><div class="paper-links">
+                <a href="https://eccv.ecva.net/virtual/2026/poster/5680">ECCV</a>
+              </div></div><div class="row" data-id="rgbtir"><a href="#work-rgbtir"><span>ECCV 2026</span>Physically Grounded Dual-Opacity Gaussian Splatting for Joint RGB-TIR Reconstruction<i>↗</i></a><div class="paper-links">
+                <a href="https://eccv.ecva.net/virtual/2026/poster/5920">ECCV</a>
+              </div></div><div class="row" data-id="emoflow"><a href="#work-emoflow"><span>NeurIPS 2025</span>E-MoFlow: Learning Egomotion and Optical Flow from Event Data via Implicit Regularization<i>↗</i></a><div class="paper-links">
+                <a href="https://akawincent.github.io/EMoFlow/">Project</a>
+                <a href="https://arxiv.org/abs/2510.12753">ArXiv</a>
+                <a href="https://github.com/WU-CVGL/E-MoFlow">Code</a>
+              <a href="/assets/teasers/emoflow.png">Original teaser</a></div></div>
+</section>
+<section class="wrap" id="writing"><div class="headline"><h2>Research <em>notes</em></h2><a href="/blog/">All writing ↗</a></div><a class="entry" href="/blog/counting-moments/"><time>2026-12-28</time>
+    <div><h3>When 90% overlap misses an event</h3><span>What a short gap between two video moments tells us about temporal grounding.</span></div><b>↗</b></a></section>
+<div class="wrap profile"><section class="section compact-section" id="biography" aria-labelledby="biography-title">
         <div class="section-title">
           <h2 id="biography-title">Research Experience</h2>
         </div>
         <div class="experience-list">
           <article class="experience-item">
             <div class="logo-frame logo-frame-wide">
-              <img src="assets/logos/dots.png" alt="dots studio logo">
+              <img src="/assets/logos/dots.png" alt="dots studio logo">
             </div>
             <div>
-              <time datetime="2026-10">Starting Oct 2026</time>
+              <time datetime="2026-10">Oct 2026 – Present</time>
               <h3>rednote, <a href="https://studio.dots.ai/">dots</a> Foundation Model Team</h3>
-              <p class="experience-role">Research Intern</p>
+              <p class="experience-role">Talent Program Intern</p>
+              <ul>
+                <li>I contribute to large-scale, multi-stage <strong>supervised fine-tuning (SFT)</strong> for a unified foundation model using a mix of training data from multiple domains.</li>
+              </ul>
             </div>
           </article>
           <article class="experience-item">
             <div class="logo-frame logo-frame-wide">
-              <img src="assets/logos/bytedance-color.png" alt="ByteDance logo">
+              <img src="/assets/logos/bytedance-color.png" alt="ByteDance logo">
             </div>
             <div>
-              <time datetime="2026-08">Aug 2026 - Present</time>
-              <h3>ByteDance, Data-AML-Doubao</h3>
-              <p class="experience-role">Research Intern · Mentored by Ke Wang and <a href="https://scholar.google.com/citations?user=tQ7-4r0AAAAJ&amp;hl=zh-CN">Xiongcai Luo</a></p>
+              <time>Aug 2026 – Nov 2026</time>
+              <h3>ByteDance · Seed Model MaaS</h3>
+              <p class="experience-role">The team was formerly part of Volcano Engine.</p>
+              <p class="experience-role">Former Research Intern · Mentored by Ke Wang and <a href="https://scholar.google.com/citations?user=tQ7-4r0AAAAJ&amp;hl=zh-CN">Xiongcai Luo</a></p>
               <ul>
                 <li>Designed and scaled <strong>synthetic data pipelines</strong> for the <strong>embodied captioning</strong> and <strong>Doubao automotive</strong> projects.</li>
                 <li>Contributed to <strong>Doubao-Seed-Embodied-Caption</strong> model training.</li>
@@ -83,7 +154,7 @@
           </article>
           <article class="experience-item">
             <div class="logo-frame logo-frame-wide">
-              <img src="assets/logos/tiktok.png" alt="TikTok logo">
+              <img src="/assets/logos/tiktok.png" alt="TikTok logo">
             </div>
             <div>
               <time>Sep 2025 - Mar 2026</time>
@@ -102,7 +173,7 @@
         <div class="career-list">
           <article class="career-card active">
             <div class="logo-frame">
-              <img src="assets/logos/westlake-logo.png" alt="Westlake University logo">
+              <img src="/assets/logos/westlake-logo.png" alt="Westlake University logo">
             </div>
             <div class="career-meta">
               <time>Sep 2026 - Present</time>
@@ -116,7 +187,7 @@
 
           <article class="career-card inactive">
             <div class="logo-frame">
-              <img src="assets/logos/whu-logo.png" alt="Wuhan University logo">
+              <img src="/assets/logos/whu-logo.png" alt="Wuhan University logo">
             </div>
             <div class="career-meta">
               <time>Sep 2023 - Jun 2026</time>
@@ -130,7 +201,7 @@
 
           <article class="career-card inactive">
             <div class="logo-frame">
-              <img src="assets/logos/whu-logo.png" alt="Wuhan University logo">
+              <img src="/assets/logos/whu-logo.png" alt="Wuhan University logo">
             </div>
             <div class="career-meta">
               <time>Sep 2019 - Jun 2023</time>
@@ -142,97 +213,22 @@
           </article>
         </div>
       </section>
-
-      <section class="section research-section" id="research" aria-labelledby="research-title">
-        <div class="research-heading">
-          <p class="section-index">Research direction</p>
-          <h2 id="research-title">
-            <span>Understand.</span>
-            <span>Reason.</span>
-            <span>Learn.</span>
-          </h2>
-          <p class="research-thesis">
-            Connecting vision, language, and 3D scene representations to improve
-            spatial understanding and reasoning about the physical world.
-          </p>
-        </div>
-
-        <div class="research-continuum" aria-label="Multimodal research: video understanding, spatial reasoning, and post-training">
-          <div class="research-stages">
-            <article class="research-stage stage-perception">
-              <div class="world-symbol" aria-hidden="true">
-                <svg viewBox="0 0 160 160" focusable="false">
-                  <circle class="symbol-frame symbol-draw" cx="80" cy="80" r="53" pathLength="1"></circle>
-                  <path class="symbol-line symbol-soft symbol-draw" d="M43 48c17 5 29 16 42 32M34 80h51M43 112c17-5 29-16 42-32" pathLength="1"></path>
-                  <path class="symbol-line symbol-draw" d="M85 80l19-24M85 80h29M85 80l19 24" pathLength="1"></path>
-                  <circle class="symbol-node symbol-node-core" cx="85" cy="80" r="6"></circle>
-                  <circle class="symbol-node" cx="104" cy="56" r="4"></circle>
-                  <circle class="symbol-node" cx="114" cy="80" r="4"></circle>
-                  <circle class="symbol-node" cx="104" cy="104" r="4"></circle>
-                </svg>
-              </div>
-              <div class="stage-copy">
-                <p class="stage-kicker">Observe</p>
-                <h3>Video Understanding</h3>
-                <p>Temporal grounding and embodied captioning.</p>
-              </div>
-            </article>
-
-            <article class="research-stage stage-understanding">
-              <div class="world-symbol" aria-hidden="true">
-                <svg viewBox="0 0 160 160" focusable="false">
-                  <circle class="symbol-frame symbol-draw" cx="80" cy="80" r="53" pathLength="1"></circle>
-                  <path class="symbol-line symbol-draw" d="M80 43l32 18v38l-32 18-32-18V61zM48 61l32 19 32-19M80 80v37" pathLength="1"></path>
-                  <path class="symbol-line symbol-soft symbol-draw" d="M48 99l64-38M48 61l64 38" pathLength="1"></path>
-                  <circle class="symbol-node" cx="80" cy="43" r="4"></circle>
-                  <circle class="symbol-node" cx="48" cy="61" r="4"></circle>
-                  <circle class="symbol-node" cx="112" cy="61" r="4"></circle>
-                  <circle class="symbol-node symbol-node-core" cx="80" cy="80" r="6"></circle>
-                  <circle class="symbol-node" cx="48" cy="99" r="4"></circle>
-                  <circle class="symbol-node" cx="112" cy="99" r="4"></circle>
-                  <circle class="symbol-node" cx="80" cy="117" r="4"></circle>
-                </svg>
-              </div>
-              <div class="stage-copy">
-                <p class="stage-kicker">Interpret</p>
-                <h3>Spatial Reasoning</h3>
-                <p>Connecting visual evidence, language, and 3D scene representations.</p>
-              </div>
-            </article>
-
-            <article class="research-stage stage-interaction">
-              <div class="world-symbol" aria-hidden="true">
-                <svg viewBox="0 0 160 160" focusable="false">
-                  <circle class="symbol-frame symbol-draw" cx="80" cy="80" r="53" pathLength="1"></circle>
-                  <path class="symbol-line symbol-draw" d="M48 80C56 47 104 47 112 80M112 80c-8 33-56 33-64 0" pathLength="1"></path>
-                  <path class="symbol-line symbol-draw" d="M74 50l8 6-8 6M86 110l-8-6 8-6M48 80h64M48 80l12-10M48 80l12 10M112 80l-12-10M112 80l-12 10" pathLength="1"></path>
-                  <circle class="symbol-node symbol-node-core" cx="48" cy="80" r="6"></circle>
-                  <circle class="symbol-node" cx="112" cy="80" r="6"></circle>
-                </svg>
-              </div>
-              <div class="stage-copy">
-                <p class="stage-kicker">Learn</p>
-                <h3>Multimodal Post-Training</h3>
-                <p>Data construction, SFT/RL, and evidence-grounded evaluation.</p>
-              </div>
-            </article>
-          </div>
-
-        </div>
-      </section>
-
-      <section class="section compact-section" aria-labelledby="news-title">
+<section class="section compact-section" aria-labelledby="news-title">
         <div class="section-title">
           <h2 id="news-title">News</h2>
         </div>
         <div class="news-list">
+          <article>
+            <time datetime="2026-12">Dec 2026</time>
+            <p>Three papers were accepted to <strong>ICLR 2027</strong> — <a href="#work-videozero">VideoZeroBench</a>, <a href="https://ethliup.github.io/#Wang2027ICLRMoGeFi">MoGeFi</a>, and <a href="https://ethliup.github.io/#Dong2027ICLR">Learning to Drive from the Future, Planning Trajectories in One Forward Pass</a>.</p>
+          </article>
           <article>
             <time>2026</time>
             <p><strong>VideoZeroBench</strong> was released with code and data for evidence-grounded long-video evaluation.</p>
           </article>
           <article>
             <time>2026</time>
-            <p><strong>Any 3D Scene is Worth 1K Tokens</strong> was released on arXiv.</p>
+            <p><a href="#work-3drae">Any 3D Scene is Worth 1K Tokens</a> (3DRAE) was accepted to <strong>NeurIPS 2026</strong>.</p>
           </article>
           <article>
             <time>2026</time>
@@ -256,187 +252,7 @@
           </article>
         </div>
       </section>
-
-      <section class="section" id="publications" aria-labelledby="publications-title">
-        <div class="section-title with-note">
-          <h2 id="publications-title">Selected Publications</h2>
-          <p><span class="me">Qi Xu</span> is underlined. * Equal contribution. † Corresponding author.</p>
-        </div>
-
-        <div class="publication-list">
-          <article class="paper paper-siu3r">
-            <div class="paper-thumb media-thumb">
-              <img src="assets/teasers/siu3r.png" alt="SIU3R teaser">
-            </div>
-            <div class="paper-body">
-              <div class="paper-tags" aria-label="Research topic and publication venue">
-                <span class="paper-tag paper-tag-topic">Perception</span>
-                <span class="paper-tag paper-tag-venue">NeurIPS 2025</span>
-                <span class="paper-tag paper-tag-award">Spotlight</span>
-              </div>
-              <h3>SIU3R: Simultaneous Scene Understanding and 3D Reconstruction Beyond Feature Alignment</h3>
-              <p class="authors"><span class="me">Qi Xu*</span>, <a href="https://wswdx.github.io/">Dongxu Wei*</a>, <a href="https://lingzhezhao.github.io/">Lingzhe Zhao</a>, <a href="https://akawincent.github.io/">Wenpu Li</a>, Zhangchi Huang, <a href="https://gpcv.whu.edu.cn/">Shunping Ji</a>, <a href="https://ethliup.github.io/">Peidong Liu</a></p>
-              <p>Alignment-free framework for state-of-the-art 3D reconstruction and scene understanding from unposed images via a shared pixel-aligned 3D representation.</p>
-              <div class="paper-links">
-                <a href="https://insomniaaac.github.io/siu3r/">Project</a>
-                <a href="https://arxiv.org/abs/2507.02705">ArXiv</a>
-                <a href="https://github.com/WU-CVGL/SIU3R">Code</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="paper paper-omtg">
-            <div class="paper-thumb media-thumb">
-              <img src="assets/teasers/omtg.png" alt="Towards One-to-Many Temporal Grounding teaser">
-            </div>
-            <div class="paper-body">
-              <div class="paper-tags" aria-label="Research topic and publication venue">
-                <span class="paper-tag paper-tag-topic">Understanding</span>
-                <span class="paper-tag paper-tag-venue">ICML 2026</span>
-              </div>
-              <h3>Towards One-to-Many Temporal Grounding</h3>
-              <p class="authors"><span class="me">Qi Xu*</span>, <a href="https://tangent0308.github.io/">Yue Tan*</a>, Shihao Chen, <a href="https://marinero4972.github.io/">Jiahao Meng</a>, <a href="https://sites.google.com/view/anranwang/home">Anran Wang</a>, <a href="https://gpcv.whu.edu.cn/">Shunping Ji</a>, <a href="https://haofei.vip/">Hao Fei</a>, <a href="https://lxtgh.github.io/">Xiangtai Li</a></p>
-              <p>Introduces the first systematic solution for one-to-many temporal grounding with a 56K-sample dataset and SFT/RL training using temporal and CoT-based caption rewards.</p>
-              <div class="paper-links">
-                <a href="https://insomniaaac.github.io/OMTG/">Project</a>
-                <a href="https://arxiv.org/abs/2606.06294">ArXiv</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="paper paper-videozero">
-            <div class="paper-thumb media-thumb">
-              <img src="assets/teasers/videozerobench.png" alt="VideoZeroBench teaser">
-            </div>
-            <div class="paper-body">
-              <div class="paper-tags" aria-label="Research topic and publication venue">
-                <span class="paper-tag paper-tag-topic">Understanding</span>
-                <span class="paper-tag paper-tag-venue">arXiv 2026</span>
-              </div>
-              <h3>VideoZeroBench: Probing the Limits of Video MLLMs with Spatio-Temporal Evidence Verification</h3>
-              <p class="authors"><a href="https://marinero4972.github.io/">Jiahao Meng</a>, <a href="https://tangent0308.github.io/">Yue Tan</a>, <span class="me">Qi Xu</span>, <a href="https://haochen-wang409.github.io/">Haochen Wang</a>, <a href="https://maverickren.github.io/MyProfile.github.io/">Zhongwei Ren</a>, <a href="https://scholar.google.com.hk/citations?user=a20rvfAAAAAJ">Weisong Liu</a>, Yuhao Wang, <a href="https://zrrskywalker.github.io/">Renrui Zhang</a>, <a href="https://scholar.google.com/citations?user=T4gqdPkAAAAJ">Yunhai Tong</a>, <a href="https://kennymckormick.github.io/">Haodong Duan</a></p>
-              <p>A hierarchical long-video QA benchmark that verifies answers with temporal intervals and spatial boxes under a five-level evidence protocol.</p>
-              <div class="paper-links">
-                <a href="https://marinero4972.github.io/projects/VideoZeroBench/">Project</a>
-                <a href="https://arxiv.org/abs/2604.01569">ArXiv</a>
-                <a href="https://github.com/marinero4972/VideoZeroBench">Code</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="paper paper-watch">
-            <div class="paper-thumb media-thumb">
-              <img src="assets/teasers/watch_remember_rason.png" alt="Watch, Remember, Reason teaser">
-            </div>
-            <div class="paper-body">
-              <div class="paper-tags" aria-label="Research topic and publication venue">
-                <span class="paper-tag paper-tag-topic">Understanding</span>
-                <span class="paper-tag paper-tag-venue">arXiv 2026</span>
-              </div>
-              <h3>Watch, Remember, Reason: Human-View Video Understanding with MLLMs</h3>
-              <p class="authors"><a href="https://marinero4972.github.io/">Jiahao Meng</a>, <a href="https://tangent0308.github.io/">Yue Tan</a>, <span class="me">Qi Xu</span>, Kuan Gao, <a href="https://scholar.google.com.hk/citations?user=a20rvfAAAAAJ">Weisong Liu</a>, Yanwei Li, <a href="https://lxtgh.github.io/">Xiangtai Li</a>, Lingdong Kong, <a href="https://haochen-wang409.github.io/">Haochen Wang</a>, Qianyu Zhou, Jiangning Zhang, Guangliang Cheng, <a href="https://scholar.google.com/citations?user=T4gqdPkAAAAJ">Yunhai Tong</a>, Lu Qi, Minghsuan Yang</p>
-              <p>A human-view survey organizing video MLLM research around watching, remembering, and reasoning for long, multimodal, and knowledge-intensive video understanding.</p>
-              <div class="paper-links">
-                <a href="https://arxiv.org/abs/2606.07433">ArXiv</a>
-                <a href="https://github.com/marinero4972/Awesome-HumanView-VideoUnderstanding">GitHub</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="paper paper-hici">
-            <div class="paper-thumb media-thumb">
-              <img src="assets/teasers/hici.png" alt="HiCI teaser">
-            </div>
-            <div class="paper-body">
-              <div class="paper-tags" aria-label="Research topic and publication venue">
-                <span class="paper-tag paper-tag-topic">Understanding</span>
-                <span class="paper-tag paper-tag-venue">ICML 2026</span>
-              </div>
-              <h3>HiCI: Hierarchical Construction-Integration for Long-Context Attention</h3>
-              <p class="authors"><a href="https://zengxyyu.github.io/">Xiangyu Zeng</a>, <span class="me">Qi Xu</span>, <a href="https://yunke-wang.github.io/">Yunke Wang</a>, <a href="http://changxu.xyz/">Chang Xu</a></p>
-              <p>Efficient long-context modeling with hierarchical attention, extending LLaMA-2 to 100K tokens with only 5.5% additional parameters.</p>
-              <div class="paper-links">
-                <a href="https://arxiv.org/abs/2603.20843">ArXiv</a>
-                <a href="https://github.com/zengxyyu/HiCI">Code</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="paper paper-3drae">
-            <div class="paper-thumb media-thumb">
-              <video autoplay muted loop playsinline preload="metadata" aria-label="3DRAE teaser">
-                <source src="assets/teasers/3drae.mp4" type="video/mp4">
-              </video>
-            </div>
-            <div class="paper-body">
-              <div class="paper-tags" aria-label="Research topic and publication venue">
-                <span class="paper-tag paper-tag-topic">Perception</span>
-                <span class="paper-tag paper-tag-venue">arXiv 2026</span>
-              </div>
-              <h3>Any 3D Scene is Worth 1K Tokens: 3D-Grounded Representation for Scene Generation at Scale</h3>
-              <p class="authors"><a href="https://wswdx.github.io/">Dongxu Wei*</a>, <span class="me">Qi Xu*</span>, <a href="https://lizhiqi49.github.io/">Zhiqi Li</a>, Hangning Zhou, Cong Qiu, Hailong Qin, Mu Yang, Zhaopeng Cui, <a href="https://ethliup.github.io/">Peidong Liu</a></p>
-              <p>Performs 3D scene generation directly within an implicit 3D latent space using 3D Diffusion Transformers.</p>
-              <div class="paper-links">
-                <a href="https://wswdx.github.io/3DRAE">Project</a>
-                <a href="https://arxiv.org/abs/2604.11331">ArXiv</a>
-                <a href="https://github.com/WU-CVGL/3DRAE">Code</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="paper paper-supir paper-text-only">
-            <div class="paper-body">
-              <div class="paper-tags" aria-label="Publication venue and authorship">
-                <span class="paper-tag paper-tag-venue">ECCV 2026</span>
-                <span class="paper-tag paper-tag-corresponding">Corresponding Author</span>
-              </div>
-              <h3>SupIR-GS: Thermal Infrared Super-Resolution Novel View Synthesis with Imaging-Calibrated 3D Gaussian Splatting</h3>
-              <p class="authors">Jin Liu, Haodong Li, Jiagang Chen, Dabin leng, Jiguang Li, Zhao Huang, Xiaoshuai Zhang, <span class="me">Qi Xu</span><sup>†</sup>, Zhiwen Zheng, Xingru Huang<sup>†</sup></p>
-              <p>Reconstructs high-resolution 3D thermal scenes from low-resolution inputs via physics-informed degradation modeling.</p>
-              <div class="paper-links">
-                <a href="https://eccv.ecva.net/virtual/2026/poster/5680">ECCV</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="paper paper-rgbtir paper-text-only">
-            <div class="paper-body">
-              <div class="paper-tags" aria-label="Publication venue and authorship">
-                <span class="paper-tag paper-tag-venue">ECCV 2026</span>
-                <span class="paper-tag paper-tag-corresponding">Corresponding Author</span>
-              </div>
-              <h3>Physically Grounded Dual-Opacity Gaussian Splatting for Joint RGB-TIR Reconstruction</h3>
-              <p class="authors">Jin Liu, Dabin leng, Jiagang Chen, Haodong Li, Jiguang Li, Zhao Huang, Xiaoshuai Zhang, Zhiwen Zheng, Xingru Huang<sup>†</sup>, <span class="me">Qi Xu</span><sup>†</sup></p>
-              <p>A unified RGB-TIR reconstruction framework resolving cross-spectral visibility conflicts through thermal field modeling.</p>
-              <div class="paper-links">
-                <a href="https://eccv.ecva.net/virtual/2026/poster/5920">ECCV</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="paper paper-emoflow">
-            <div class="paper-thumb media-thumb">
-              <img src="assets/teasers/emoflow.png" alt="E-MoFlow teaser">
-            </div>
-            <div class="paper-body">
-              <div class="paper-tags" aria-label="Research topic and publication venue">
-                <span class="paper-tag paper-tag-topic">Perception</span>
-                <span class="paper-tag paper-tag-venue">NeurIPS 2025</span>
-              </div>
-              <h3>E-MoFlow: Learning Egomotion and Optical Flow from Event Data via Implicit Regularization</h3>
-              <p class="authors"><a href="https://akawincent.github.io/">Wenpu Li</a>, <a href="https://bangyan101.github.io/">Bangyan Liao</a>, <a href="https://sites.google.com/view/zhouyi-joey/home">Yi Zhou</a>, <span class="me">Qi Xu</span>, <a href="https://i.rm2.net/">Pian Wan</a>, <a href="https://ethliup.github.io/">Peidong Liu</a></p>
-              <p>Unsupervised framework for joint ego-motion and optical flow estimation using implicit neural representations and geometric constraints.</p>
-              <div class="paper-links">
-                <a href="https://akawincent.github.io/EMoFlow/">Project</a>
-                <a href="https://arxiv.org/abs/2510.12753">ArXiv</a>
-                <a href="https://github.com/WU-CVGL/E-MoFlow">Code</a>
-              </div>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section class="section two-column" id="contact" aria-labelledby="contact-title">
+<section class="section two-column" id="contact" aria-labelledby="contact-title">
         <div class="section-title">
           <h2 id="contact-title">Contact</h2>
         </div>
@@ -450,76 +266,199 @@
             <a href="mailto:insomniaaac@qq.com">insomniaaac@qq.com</a>
             <a href="https://github.com/insomniaaac">github.com/insomniaaac</a>
             <a href="https://scholar.google.com/citations?user=iR92lkAAAAAJ">Google Scholar</a>
+            <a href="https://www.xiaohongshu.com/user/profile/5f7532f40000000001003847" title="失眠症insomnia">Xiaohongshu / <span lang="zh">小红书</span></a>
           </div>
+          <aside class="side-project">
+            <a href="https://insomniaaac.github.io/BigBenchGen/">BigBenchGen ↗</a>
+            <span>A little research satire, complete with a Big Bench Index (BBI) for measuring hype.</span>
+          </aside>
         </div>
-      </section>
-    </main>
-
-    <footer class="footer">
-      <span>Qi Xu</span>
-      <span>Last updated September 2026</span>
-    </footer>
-    <script>
-      const researchSection = document.querySelector(".research-section");
-
-      if (researchSection && "IntersectionObserver" in window) {
-        researchSection.classList.add("research-can-animate");
-        const researchObserver = new IntersectionObserver(([entry], observer) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
-          }
-        }, { threshold: 0.24 });
-
-        researchObserver.observe(researchSection);
-      }
-
-      const root = document.documentElement;
-      const navLinks = [...document.querySelectorAll('nav a[href^="#"]')];
-      const navSections = navLinks
-        .map((link) => ({ link, section: document.querySelector(link.getAttribute("href")) }))
-        .filter(({ section }) => section);
-      let pageSignalFrame = null;
-
-      const updatePageSignals = () => {
-        const scrollableHeight = root.scrollHeight - window.innerHeight;
-        const progress = scrollableHeight > 0 ? window.scrollY / scrollableHeight : 0;
-        const probe = window.scrollY + Math.min(window.innerHeight * 0.32, 240);
-        let activeSection = null;
-
-        navSections.forEach(({ section }) => {
-          if (section.offsetTop <= probe) {
-            activeSection = section;
-          }
-        });
-
-        if (window.scrollY + window.innerHeight >= root.scrollHeight - 4) {
-          activeSection = document.querySelector("#contact");
-        }
-
-        root.style.setProperty("--scroll-progress", Math.min(Math.max(progress, 0), 1));
-        navSections.forEach(({ link, section }) => {
-          const isActive = section === activeSection;
-          link.classList.toggle("is-active", isActive);
-          if (isActive) {
-            link.setAttribute("aria-current", "location");
-          } else {
-            link.removeAttribute("aria-current");
-          }
-        });
-
-        pageSignalFrame = null;
-      };
-
-      const requestPageSignalUpdate = () => {
-        if (pageSignalFrame === null) {
-          pageSignalFrame = window.requestAnimationFrame(updatePageSignals);
-        }
-      };
-
-      window.addEventListener("scroll", requestPageSignalUpdate, { passive: true });
-      window.addEventListener("resize", requestPageSignalUpdate);
-      updatePageSignals();
-    </script>
-  </body>
-</html>
+      </section></div>
+<dialog aria-labelledby="detail-title">
+  <div class="sheet"><div class="sheet-top"><span id="detail-title">Research detail</span><button class="dismiss">Close &nbsp; ✕</button></div>
+    <div class="banner"></div>
+    <article class="paper" data-paper="omtg" hidden>
+            <figure class="lab" data-demo="omtg" aria-label="One query, many moments">
+    <figcaption>One query, many moments</figcaption>
+    <div class="interactive"><p>Enable JavaScript to explore this figure.</p></div>
+  </figure>
+            <div class="paper-body">
+              <div class="paper-tags" aria-label="Research topic and publication venue">
+                <span class="paper-tag paper-tag-topic">Understanding</span>
+                <span class="paper-tag paper-tag-venue">ICML 2026</span>
+              </div>
+              <h3 tabindex="-1">Towards One-to-Many Temporal Grounding</h3>
+              <p class="authors"><span class="me">Qi Xu*</span>, <a href="https://tangent0308.github.io/">Yue Tan*</a>, Shihao Chen, <a href="https://marinero4972.github.io/">Jiahao Meng</a>, <a href="https://sites.google.com/view/anranwang/home">Anran Wang</a>, <a href="https://gpcv.whu.edu.cn/">Shunping Ji</a>, <a href="https://haofei.vip/">Hao Fei</a>, <a href="https://lxtgh.github.io/">Xiangtai Li</a></p>
+              <p>One query can refer to several moments. OMTG pairs 56K training examples with supervised fine-tuning and reinforcement learning, rewarding both temporal accuracy and the coverage of intermediate captions.</p>
+              <p class="hint">Try the lake clip. Why does a short final appearance change the count? <a href="/blog/counting-moments/">Read the note →</a></p>
+              <div class="paper-links">
+                <a href="https://insomniaaac.github.io/OMTG/">Project</a>
+                <a href="https://arxiv.org/abs/2606.06294">ArXiv</a>
+              <a href="/assets/teasers/omtg.png">Original teaser</a></div>
+            </div>
+          </article>
+<article class="paper" data-paper="3drae" hidden>
+            <figure class="lab" data-demo="3drae" aria-label="3DRAE / Novel views">
+    <figcaption>3DRAE / Novel views</figcaption>
+    <div class="interactive"><p>Enable JavaScript to explore this figure.</p></div>
+  </figure>
+            <div class="paper-body">
+              <div class="paper-tags" aria-label="Research topic and publication venue">
+                <span class="paper-tag paper-tag-topic">Perception</span>
+                <span class="paper-tag paper-tag-venue">NeurIPS 2026</span>
+              </div>
+              <h3 tabindex="-1">Any 3D Scene is Worth 1K Tokens: 3D-Grounded Representation for Scene Generation at Scale</h3>
+              <p class="authors"><a href="https://wswdx.github.io/">Dongxu Wei*</a>, <span class="me">Qi Xu*</span>, <a href="https://lizhiqi49.github.io/">Zhiqi Li</a>, Hangning Zhou, Cong Qiu, Hailong Qin, Mu Yang, Zhaopeng Cui, <a href="https://ethliup.github.io/">Peidong Liu</a></p>
+              <p>3DRAE encodes a variable number of views into a fixed set of 3D tokens. A diffusion transformer generates a scene in that space, and a decoder renders it from different camera poses.</p>
+              <p class="hint">Drag the divider across the projection screen. Switch to “3D scene” to see the camera path alongside the generated view.</p>
+              <div class="paper-links">
+                <a href="https://wswdx.github.io/3DRAE">Project</a>
+                <a href="https://arxiv.org/abs/2604.11331">ArXiv</a>
+                <a href="https://github.com/WU-CVGL/3DRAE">Code</a>
+              <a href="/assets/teasers/3drae.mp4">Original teaser</a></div>
+            </div>
+          </article>
+<article class="paper" data-paper="siu3r" hidden>
+            <figure class="lab" data-demo="siu3r" aria-label="SIU3R / Living room">
+    <figcaption>SIU3R / Living room</figcaption>
+    <div class="interactive"><p>Enable JavaScript to explore this figure.</p></div>
+  </figure>
+            <div class="paper-body">
+              <div class="paper-tags" aria-label="Research topic and publication venue">
+                <span class="paper-tag paper-tag-topic">Perception</span>
+                <span class="paper-tag paper-tag-venue">NeurIPS 2025</span>
+                <span class="paper-tag paper-tag-award">Spotlight</span>
+              </div>
+              <h3 tabindex="-1">SIU3R: Simultaneous Scene Understanding and 3D Reconstruction Beyond Feature Alignment</h3>
+              <p class="authors"><span class="me">Qi Xu*</span>, <a href="https://wswdx.github.io/">Dongxu Wei*</a>, <a href="https://lingzhezhao.github.io/">Lingzhe Zhao</a>, <a href="https://akawincent.github.io/">Wenpu Li</a>, Zhangchi Huang, <a href="https://gpcv.whu.edu.cn/">Shunping Ji</a>, <a href="https://ethliup.github.io/">Peidong Liu</a></p>
+              <p>SIU3R shares a pixel-aligned 3D representation between reconstruction and segmentation. Starting from unposed images, it can identify object categories and individual instances without aligning features to a separate 2D model.</p>
+              <p class="hint">Move the divider over the seats. Switch from Semantic to Instance to see which regions belong to distinct objects.</p>
+              <div class="paper-links">
+                <a href="https://insomniaaac.github.io/siu3r/">Project</a>
+                <a href="https://arxiv.org/abs/2507.02705">ArXiv</a>
+                <a href="https://github.com/WU-CVGL/SIU3R">Code</a>
+              <a href="/assets/teasers/siu3r.png">Original teaser</a></div>
+            </div>
+          </article>
+<article class="paper" data-paper="videozero" hidden>
+            <figure class="lab" data-demo="videozero" aria-label="Evidence ladder">
+    <figcaption>Evidence ladder</figcaption>
+    <div class="interactive"><p>Enable JavaScript to explore this figure.</p></div>
+  </figure>
+            <div class="paper-body">
+              <div class="paper-tags" aria-label="Research topic and publication venue">
+                <span class="paper-tag paper-tag-topic">Understanding</span>
+                <span class="paper-tag paper-tag-venue">ICLR 2027</span>
+              </div>
+              <h3 tabindex="-1">VideoZeroBench: Probing the Limits of Video MLLMs with Spatio-Temporal Evidence Verification</h3>
+              <p class="authors"><a href="https://marinero4972.github.io/">Jiahao Meng</a>, <a href="https://tangent0308.github.io/">Yue Tan</a>, <span class="me">Qi Xu</span>, <a href="https://haochen-wang409.github.io/">Haochen Wang</a>, <a href="https://maverickren.github.io/MyProfile.github.io/">Zhongwei Ren</a>, <a href="https://scholar.google.com.hk/citations?user=a20rvfAAAAAJ">Weisong Liu</a>, <a href="https://scholar.google.com/citations?user=aIX6QCQAAAAJ&amp;hl=zh-CN">Yuhao Wang</a>, Ray Zhang, Jason Li, <a href="https://kennymckormick.github.io/">Kenny Duan</a>, <a href="https://scholar.google.com/citations?user=T4gqdPkAAAAJ">Yunhai Tong</a>, <a href="https://scholar.google.com/citations?user=p9-ohHsAAAAJ&amp;hl=zh-CN&amp;oi=ao">Ming-Hsuan Yang</a></p>
+              <p>A hierarchical long-video QA benchmark that verifies answers with temporal intervals and spatial boxes under a five-level evidence protocol.</p>
+              <div class="paper-links">
+                <a href="https://marinero4972.github.io/projects/VideoZeroBench/">Project</a>
+                <a href="https://arxiv.org/abs/2604.01569">ArXiv</a>
+                <a href="https://github.com/marinero4972/VideoZeroBench">Code</a>
+              <a href="/assets/teasers/videozerobench.png">Original teaser</a></div>
+            </div>
+          </article>
+<article class="paper" data-paper="watch" hidden>
+            <figure class="lab" data-demo="watch" aria-label="Video reasoning">
+    <figcaption>Video reasoning</figcaption>
+    <div class="interactive"><p>Enable JavaScript to explore this figure.</p></div>
+  </figure>
+            <div class="paper-body">
+              <div class="paper-tags" aria-label="Research topic and publication venue">
+                <span class="paper-tag paper-tag-topic">Understanding</span>
+                <span class="paper-tag paper-tag-venue">arXiv 2026</span>
+              </div>
+              <h3 tabindex="-1">Watch, Remember, Reason: Human-View Video Understanding with MLLMs</h3>
+              <p class="authors"><a href="https://marinero4972.github.io/">Jiahao Meng</a>, <a href="https://tangent0308.github.io/">Yue Tan</a>, <span class="me">Qi Xu</span>, Kuan Gao, <a href="https://scholar.google.com.hk/citations?user=a20rvfAAAAAJ">Weisong Liu</a>, Yanwei Li, <a href="https://lxtgh.github.io/">Xiangtai Li</a>, Lingdong Kong, <a href="https://haochen-wang409.github.io/">Haochen Wang</a>, Qianyu Zhou, Jiangning Zhang, Guangliang Cheng, <a href="https://scholar.google.com/citations?user=T4gqdPkAAAAJ">Yunhai Tong</a>, Lu Qi, Minghsuan Yang</p>
+              <p>A human-view survey organizing video MLLM research around watching, remembering, and reasoning for long, multimodal, and knowledge-intensive video understanding.</p>
+              <div class="paper-links">
+                <a href="https://arxiv.org/abs/2606.07433">ArXiv</a>
+                <a href="https://github.com/marinero4972/Awesome-HumanView-VideoUnderstanding">GitHub</a>
+              <a href="/assets/teasers/watch_remember_rason.png">Original teaser</a></div>
+            </div>
+          </article>
+<article class="paper" data-paper="hici" hidden>
+            <figure class="lab" data-demo="hici" aria-label="HiCI / Information flow">
+    <figcaption>HiCI / Information flow</figcaption>
+    <div class="interactive"><p>Enable JavaScript to explore this figure.</p></div>
+  </figure>
+            <div class="paper-body">
+              <div class="paper-tags" aria-label="Research topic and publication venue">
+                <span class="paper-tag paper-tag-topic">Understanding</span>
+                <span class="paper-tag paper-tag-venue">ICML 2026</span>
+              </div>
+              <h3 tabindex="-1">HiCI: Hierarchical Construction-Integration for Long-Context Attention</h3>
+              <p class="authors"><a href="https://zengxyyu.github.io/">Xiangyu Zeng</a>, <span class="me">Qi Xu</span>, <a href="https://yunke-wang.github.io/">Yunke Wang</a>, <a href="http://changxu.xyz/">Chang Xu</a></p>
+              <p>Efficient long-context modeling with hierarchical attention, extending LLaMA-2 to 100K tokens with only 5.5% additional parameters.</p>
+              <div class="paper-links">
+                <a href="https://arxiv.org/abs/2603.20843">ArXiv</a>
+                <a href="https://github.com/zengxyyu/HiCI">Code</a>
+              <a href="/assets/teasers/hici.png">Original teaser</a></div>
+            </div>
+          </article>
+<article class="paper" data-paper="supir" hidden>
+            <figure class="lab" data-demo="supir" aria-label="Thermal sampling">
+    <figcaption>Thermal sampling</figcaption>
+    <div class="interactive"><p>Enable JavaScript to explore this figure.</p></div>
+  </figure>
+            <div class="paper-body">
+              <div class="paper-tags" aria-label="Publication venue and authorship">
+                <span class="paper-tag paper-tag-venue">ECCV 2026</span>
+                <span class="paper-tag paper-tag-corresponding">Corresponding Author</span>
+              </div>
+              <h3 tabindex="-1">SupIR-GS: Thermal Infrared Super-Resolution Novel View Synthesis with Imaging-Calibrated 3D Gaussian Splatting</h3>
+              <p class="authors">Jin Liu, Haodong Li, Jiagang Chen, Dabin leng, Jiguang Li, Zhao Huang, Xiaoshuai Zhang, <span class="me">Qi Xu</span><sup>†</sup>, Zhiwen Zheng, Xingru Huang<sup>†</sup></p>
+              <p>Reconstructs high-resolution 3D thermal scenes from low-resolution inputs via physics-informed degradation modeling.</p>
+              <div class="paper-links">
+                <a href="https://eccv.ecva.net/virtual/2026/poster/5680">ECCV</a>
+              </div>
+            </div>
+          </article>
+<article class="paper" data-paper="rgbtir" hidden>
+            <figure class="lab" data-demo="rgbtir" aria-label="Cross-spectral visibility">
+    <figcaption>Cross-spectral visibility</figcaption>
+    <div class="interactive"><p>Enable JavaScript to explore this figure.</p></div>
+  </figure>
+            <div class="paper-body">
+              <div class="paper-tags" aria-label="Publication venue and authorship">
+                <span class="paper-tag paper-tag-venue">ECCV 2026</span>
+                <span class="paper-tag paper-tag-corresponding">Corresponding Author</span>
+              </div>
+              <h3 tabindex="-1">Physically Grounded Dual-Opacity Gaussian Splatting for Joint RGB-TIR Reconstruction</h3>
+              <p class="authors">Jin Liu, Dabin leng, Jiagang Chen, Haodong Li, Jiguang Li, Zhao Huang, Xiaoshuai Zhang, Zhiwen Zheng, Xingru Huang<sup>†</sup>, <span class="me">Qi Xu</span><sup>†</sup></p>
+              <p>A unified RGB-TIR reconstruction framework resolving cross-spectral visibility conflicts through thermal field modeling.</p>
+              <div class="paper-links">
+                <a href="https://eccv.ecva.net/virtual/2026/poster/5920">ECCV</a>
+              </div>
+            </div>
+          </article>
+<article class="paper" data-paper="emoflow" hidden>
+            <figure class="lab" data-demo="emoflow" aria-label="Event alignment">
+    <figcaption>Event alignment</figcaption>
+    <div class="interactive"><p>Enable JavaScript to explore this figure.</p></div>
+  </figure>
+            <div class="paper-body">
+              <div class="paper-tags" aria-label="Research topic and publication venue">
+                <span class="paper-tag paper-tag-topic">Perception</span>
+                <span class="paper-tag paper-tag-venue">NeurIPS 2025</span>
+              </div>
+              <h3 tabindex="-1">E-MoFlow: Learning Egomotion and Optical Flow from Event Data via Implicit Regularization</h3>
+              <p class="authors"><a href="https://akawincent.github.io/">Wenpu Li</a>, <a href="https://bangyan101.github.io/">Bangyan Liao</a>, <a href="https://sites.google.com/view/zhouyi-joey/home">Yi Zhou</a>, <span class="me">Qi Xu</span>, <a href="https://i.rm2.net/">Pian Wan</a>, <a href="https://ethliup.github.io/">Peidong Liu</a></p>
+              <p>Unsupervised framework for joint ego-motion and optical flow estimation using implicit neural representations and geometric constraints.</p>
+              <div class="paper-links">
+                <a href="https://akawincent.github.io/EMoFlow/">Project</a>
+                <a href="https://arxiv.org/abs/2510.12753">ArXiv</a>
+                <a href="https://github.com/WU-CVGL/E-MoFlow">Code</a>
+              <a href="/assets/teasers/emoflow.png">Original teaser</a></div>
+            </div>
+          </article>
+    <div id="companion"><h4>Another scene</h4><figure class="lab" data-demo="meeting" aria-label="SIU3R / Meeting room">
+    <figcaption>SIU3R / Meeting room</figcaption>
+    <div class="interactive"><p>Enable JavaScript to explore this figure.</p></div>
+  </figure></div>
+    <div class="detail-footer"><button class="dismiss">← Return</button><a href="/assets/qixu-cv.pdf">CV ↗</a></div>
+  </div>
+</dialog></main>
+<footer>Qi Xu · 徐淇 <a href="#top">Back to top ↑</a></footer></body></html>

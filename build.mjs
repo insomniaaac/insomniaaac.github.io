@@ -1,0 +1,104 @@
+import { readFileSync, writeFileSync, cpSync, mkdirSync, readdirSync, rmSync } from 'node:fs'
+import MarkdownIt from 'markdown-it'
+import { parse } from 'yaml'
+const markdown = new MarkdownIt({html:false})
+const escape = markdown.utils.escapeHtml
+const read = file => readFileSync(file,'utf8')
+const demos = {
+  meeting:'SIU3R / Meeting room', siu3r:'SIU3R / Living room', omtg:'One query, many moments',
+  '3drae':'3DRAE / Novel views', videozero:'Evidence ladder', watch:'Video reasoning',
+  hici:'HiCI / Information flow', supir:'Thermal sampling', rgbtir:'Cross-spectral visibility', emoflow:'Event alignment'
+}
+function demo(id) {
+  if (!Object.hasOwn(demos,id)) throw Error('Unknown demo '+id)
+  return `<figure class="lab" data-demo="${id}" aria-label="${demos[id]}">
+    <figcaption>${demos[id]}</figcaption>
+    <div class="interactive"><p>Enable JavaScript to explore this figure.</p></div>
+  </figure>`
+}
+const fence = markdown.renderer.rules.fence
+markdown.renderer.rules.fence = (tokens,i,...rest)=> tokens[i].info.trim()==='demo'
+  ? demo(tokens[i].content.trim()) : fence(tokens,i,...rest)
+const posts = readdirSync('posts').filter(f=>f.endsWith('.md')).map(f=>{
+  const match = read('posts/'+f).match(/^---\r?\n([\s\S]+?)\r?\n---\r?\n([\s\S]*)$/)
+  if (!match || !/^[a-z0-9-]+\.md$/.test(f)) throw Error('Check slug or metadata in '+f)
+  const {date,title,summary,draft} = parse(match[1])
+  if (draft) return null
+  if (!title || !summary || !/^\d{4}-\d{2}-\d{2}$/.test(date)) throw Error('Check post fields in '+f)
+  return {date,title:escape(title),summary:escape(summary),path:'blog/'+f.slice(0,-3)+'/',body:markdown.render(match[2])}
+}).filter(Boolean).sort((a,b)=>b.date.localeCompare(a.date))
+function listing(rows) {
+  return rows.map(p=>`<a class="entry" href="/${p.path}"><time>${p.date}</time>
+    <div><h3>${p.title}</h3><span>${p.summary}</span></div><b>↗</b></a>`).join('')
+}
+const data=read('src/papers.html').split(/(?=<article class="paper")/).map(article=>{
+  const id=article.match(/id="work-(\w+)"/)[1]
+  const title=article.match(/<h3>(.*?)<\/h3>/)[1]
+  const venue=article.match(/paper-tag-venue">(.*?)<\/span>/)[1]
+  const links=article.match(/<div class="paper-links">[\s\S]*?<\/div>/)[0]
+  return {id,title,venue,links,article}
+})
+const index=data.map(({id,title,venue,links},i)=>`<div class="row" data-id="${id}"><a href="#work-${id}"><span>${venue}</span>${title}<i>↗</i></a>${links}</div>`).join('')
+const details=data.map(({id,title,article})=>article.replace('id="work-'+id+'"','data-paper="'+id+'" hidden')
+ .replace('<h3>', '<h3 tabindex="-1">')).join('')
+const home=read('src/home.html').replace('{{profile}}',read('src/profile.html'))
+ .replace('{{papers}}',details).replace('{{index}}',index)
+ .replace('{{recent}}',listing(posts.slice(0,3)))
+ .replace(/\{\{demo:(\w+)\}\}/g,(_,id)=>demo(id))
+rmSync('dist',{force:true,recursive:true})
+cpSync('assets','dist/assets',{recursive:true})
+for (const file of ['cat.js','museum.js']) cpSync('src/'+file,'dist/'+file)
+writeFileSync('dist/styles.css',read('src/styles.css')+read('src/night.css')+read('src/layout.css'))
+writeFileSync('dist/labs.js',read('src/labs.js')+'\n'+read('src/illustrations.js'))
+for (const face of ['dm-sans','source-serif-4']) {
+  const dir = 'node_modules/@fontsource-variable/'+face
+  cpSync(dir+'/LICENSE','dist/assets/'+face+'-LICENSE.txt')
+  for (const style of face==='dm-sans'?['normal']:['normal','italic'])
+    cpSync(`${dir}/files/${face}-latin-wght-${style}.woff2`,`dist/assets/${face}-${style}.woff2`)
+}
+function page(path,title,description,body){
+  mkdirSync('dist/'+path,{recursive:true})
+  writeFileSync('dist/'+path+'index.html',`<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="${description}">
+<title>${title} · Qi Xu</title>
+<link rel="icon" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/favicon.png">
+<link rel="stylesheet" href="/styles.css">
+<script defer src="/labs.js"></script>
+${path?'':'<script defer src="/cat.js"></script><script defer src="/museum.js"></script>'}\n</head>
+<body id="top" class="${path?'reading':'portfolio'}">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap head">
+<a class="brand" href="/#top" aria-label="Qi Xu home"><svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true"><path d="M5 20 6 5 16 12Q20 11 24 12L34 5 35 21Q36 34 20 35 4 34 5 20Z" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M14 20v4m12-4v4m-8 2 2 2 2-2" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>Qi Xu</a>
+<nav aria-label="Main"><a href="/#research">Research</a><a href="/#play">Play</a><a href="/blog/">Writing</a><a href="/#biography">About</a><a href="/#contact">Contact</a></nav>
+<a class="cv" href="/assets/qixu-cv.pdf">CV ↗</a>
+<button class="menu" aria-expanded="false" aria-label="Toggle navigation">☰</button>
+</div></header>
+<script>const menu=document.querySelector('.menu');function navState(show){menu.setAttribute('aria-expanded',show);document.querySelector('nav').classList.toggle('open',show)}
+menu.onclick=()=>navState(menu.getAttribute('aria-expanded')!=='true');document.querySelector('nav').onclick=()=>navState(false);document.addEventListener('keydown',e=>{if(e.key==='Escape')navState(false)})</script>
+<main id="main">${body}</main>
+<footer>Qi Xu · 徐淇 <a href="#top">Back to top ↑</a></footer></body></html>`)
+}
+page('','Multimodal research','Qi Xu studies video understanding, spatial reasoning and multimodal post-training at Westlake University.',home)
+page('blog/','Research notes','Interactive notes on multimodal research.',`<section class="archive"><h1>Research notes</h1>${listing(posts)}</section>`)
+for (const post of posts) page(post.path,post.title,post.summary,`<article class="post">
+  <a href="/blog/">← Research notes</a> &nbsp; / &nbsp; <time>${post.date}</time>
+  <h1>${post.title}</h1><p class="lead">${post.summary}</p>${post.body}
+  <hr><a href="/#publications">Explore the research →</a></article>`)
+console.log('Built homepage, writing index and '+posts.length+' article(s).')
+
+// Branch publishing serves checked-in static files. Never clear the repository root.
+if (process.argv.includes('--pages')) {
+  for (const file of readdirSync('dist')) {
+    if (file !== 'assets') cpSync('dist/'+file,file,{recursive:true})
+  }
+  // The other assets already live at their published paths.
+  for (const file of readdirSync('dist/assets')) {
+    if (/^(dm-sans|source-serif-4)-(LICENSE\.txt|\w+\.woff2)$/.test(file)) {
+      cpSync('dist/assets/'+file,'assets/'+file)
+    }
+  }
+}

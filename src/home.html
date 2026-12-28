@@ -1,0 +1,78 @@
+<section id="space" aria-label="Introduction">
+  <div class="sky" aria-hidden="true"></div>
+  <div class="wrap observatory">
+    <div class="intro">
+      <p class="affiliation"><i></i>Westlake University <span>·</span> rednote dots</p>
+      <h1>Qi Xu <small lang="zh">徐淇</small></h1>
+      <p class="vision">Towards general intelligence<br> for the <em>physical world.</em></p>
+      <p class="bio">I’m a PhD student advised by <a href="https://ethliup.github.io/">Peidong Liu</a>. I study how models understand 3D scenes and events in video, and how post-training brings these skills together.</p>
+      <div class="actions"><a class="enter" href="#research">Explore research <b>↓</b></a><a href="/#publications">All papers ↗</a></div>
+    </div>
+    <div class="sculpture">
+      <div class="orbit" aria-hidden="true"></div>
+      <canvas id="kitten" tabindex="0" aria-label="3D cat. Drag horizontally or use arrow keys to rotate. Home resets the camera."></canvas>
+      <div class="modes" role="group" aria-label="Representation"><button data-layer="0">Points</button><button data-layer="1">Parts</button><button data-layer="2">Tokens</button></div>
+      <div class="instructions"><output></output> <span>·</span> Drag to rotate <button id="reset-cat">Reset</button><button id="freeze">Pause</button></div>
+    </div>
+    <div class="legend"><span>01 / 03 &nbsp; Spatial perception</span><span>Cat study / Concept illustration · <a id="related" href="#work-siu3r">SIU3R ↗</a></span></div>
+  </div>
+</section>
+<section class="wrap gallery" id="research">
+  <p class="folio">02 / 03 &nbsp; Research gallery</p>
+  <div class="headline"><h2>Selected <em>works</em></h2><a href="#publications">Full index (09) ↓</a></div>
+  <div class="grid">
+    <a class="feature" href="#work-siu3r">
+      <div class="cover room"><div class="art"><i></i><i></i></div><strong>SIU3R</strong><small>01 &nbsp; / &nbsp; Reconstruction</small><b>↗</b></div>
+      <div class="credit">NeurIPS 2025 · Spotlight</div>
+      <h3>Can a model build a room and recognize what’s in it?</h3>
+    </a>
+    <a class="feature" href="#work-omtg">
+      <div class="cover film"><div class="art"><i></i><i></i><i></i></div><strong>OMTG</strong><small>02 &nbsp; / &nbsp; Time</small><b>↗</b></div>
+      <div class="credit">ICML 2026</div>
+      <h3>One query, many moments.</h3>
+    </a>
+    <a class="feature" href="#work-3drae">
+      <div class="cover views"><div class="art"><i></i><i></i><i></i></div><strong>3DRAE</strong><small>03 &nbsp; / &nbsp; Generation</small><b>↗</b></div>
+      <div class="credit">NeurIPS 2026</div>
+      <h3>A scene in 1,024 tokens.</h3>
+    </a>
+  </div>
+</section>
+<section id="play">
+ <div class="wrap play-grid">
+  <div><p class="folio">03 / 03 &nbsp; Experiment</p>
+   <h2>Did you catch <em>every bounce?</em></h2>
+   <p>Watch the ball and count each time it touches the floor. Then inspect the timeline to see what you missed.</p>
+   <a href="#work-omtg">Explore OMTG ↗</a></div>
+  <div class="game">
+   <div class="game-head"><span>Counting events</span><span>Illustration · 3.6 s</span></div>
+   <svg viewBox="0 0 600 228" class="court" aria-label="Illustrative ball bouncing on a floor" role="img">
+     <defs><radialGradient id="gold" cx=".34" cy=".24" r=".74"><stop stop-color="#fffde3"/><stop offset=".36" stop-color="#ffce7d"/><stop offset="1" stop-color="#ff6e4a"/></radialGradient></defs>
+     <path d="M0 199H600" stroke="#9395d2"/>
+     <ellipse id="shadow" cx="48" cy="201" rx="19" ry="4" fill="#ff9471"/>
+     <circle id="ball" cx="48" cy="27" r="17" fill="url(#gold)"/>
+     <g id="boxes"></g>
+   </svg>
+   <div class="timebar" aria-hidden="true"><i></i></div>
+   <div class="guess"><button class="start">▶ Play</button><span>Touches</span><button data-answer="2">2</button><button data-answer="3">3</button><button data-answer="4">4</button><button data-answer="5">5</button></div>
+   <div id="answer" aria-live="polite">Press play, then choose a count.</div>
+   <div class="evidence" hidden><label>Inspect the contacts<input aria-label="Time in experiment" type="range" min="0" max="360" value="0"></label><p>A timestamp gives the <em>when</em>. The box adds the <em>where</em>. <a href="#work-videozero">Try VideoZeroBench ↗</a></p></div>
+  </div>
+ </div>
+</section>
+<section class="wrap index" id="publications">
+ <p class="folio">Publications &nbsp; / &nbsp; 2025–27</p>
+ <div class="headline"><h2>Paper <em>index</em></h2><a href="https://scholar.google.com/citations?user=iR92lkAAAAAJ">Google Scholar ↗</a></div>
+ <p class="key">Select a title to explore the work. &nbsp; * Equal contribution &nbsp; † Corresponding author</p>
+ {{index}}
+</section>
+<section class="wrap" id="writing"><div class="headline"><h2>Research <em>notes</em></h2><a href="/blog/">All writing ↗</a></div>{{recent}}</section>
+<div class="wrap profile">{{profile}}</div>
+<dialog aria-labelledby="detail-title">
+  <div class="sheet"><div class="sheet-top"><span id="detail-title">Research detail</span><button class="dismiss">Close &nbsp; ✕</button></div>
+    <div class="banner"></div>
+    {{papers}}
+    <div id="companion"><h4>Another scene</h4>{{demo:meeting}}</div>
+    <div class="detail-footer"><button class="dismiss">← Return</button><a href="/assets/qixu-cv.pdf">CV ↗</a></div>
+  </div>
+</dialog>

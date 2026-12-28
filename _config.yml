@@ -1,0 +1,15 @@
+# The built assets and HTML at the root are served by GitHub Pages.
+# Keep the authoring project, CV sources and local build output out of the site.
+exclude:
+  - .agents
+  - .github
+  - README.md
+  - build.mjs
+  - cv
+  - dist
+  - node_modules
+  - package.json
+  - package-lock.json
+  - posts
+  - skills-lock.json
+  - src

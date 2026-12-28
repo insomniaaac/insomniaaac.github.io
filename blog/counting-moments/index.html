@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="What a short gap between two video moments tells us about temporal grounding.">
+<title>When 90% overlap misses an event · Qi Xu</title>
+<link rel="icon" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/favicon.png">
+<link rel="stylesheet" href="/styles.css">
+<script defer src="/labs.js"></script>
+
+</head>
+<body id="top" class="reading">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap head">
+<a class="brand" href="/#top" aria-label="Qi Xu home"><svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true"><path d="M5 20 6 5 16 12Q20 11 24 12L34 5 35 21Q36 34 20 35 4 34 5 20Z" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M14 20v4m12-4v4m-8 2 2 2 2-2" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>Qi Xu</a>
+<nav aria-label="Main"><a href="/#research">Research</a><a href="/#play">Play</a><a href="/blog/">Writing</a><a href="/#biography">About</a><a href="/#contact">Contact</a></nav>
+<a class="cv" href="/assets/qixu-cv.pdf">CV ↗</a>
+<button class="menu" aria-expanded="false" aria-label="Toggle navigation">☰</button>
+</div></header>
+<script>const menu=document.querySelector('.menu');function navState(show){menu.setAttribute('aria-expanded',show);document.querySelector('nav').classList.toggle('open',show)}
+menu.onclick=()=>navState(menu.getAttribute('aria-expanded')!=='true');document.querySelector('nav').onclick=()=>navState(false);document.addEventListener('keydown',e=>{if(e.key==='Escape')navState(false)})</script>
+<main id="main"><article class="post">
+  <a href="/blog/">← Research notes</a> &nbsp; / &nbsp; <time>2026-12-28</time>
+  <h1>When 90% overlap misses an event</h1><p class="lead">What a short gap between two video moments tells us about temporal grounding.</p><p>A man stands by a lake, talking to the camera. The video cuts away and returns to him. If you ask an editor for <strong>every</strong> appearance of that action, a single long clip forces the editor to find the cuts all over again.</p>
+<p>This is the difference between finding a relevant part of a video and enumerating the moments it contains. In <a href="https://arxiv.org/abs/2606.06294">Towards One-to-Many Temporal Grounding</a>, one query can have several disjoint answers. The gap between them carries information.</p>
+<h2>Read the gaps</h2>
+<p>In the figure below, choose <strong>Lake</strong>. Follow the reference row all the way to the right. There is a short third interval. Switch between supervised fine-tuning (SFT) and reinforcement learning (RL). Both predictions cover much of the first two events. Both miss the last one.</p>
+<figure class="lab" data-demo="omtg" aria-label="One query, many moments">
+    <figcaption>One query, many moments</figcaption>
+    <div class="interactive"><p>Enable JavaScript to explore this figure.</p></div>
+  </figure><p>Now try <strong>Newspapers</strong>. The SFT prediction splits the second occurrence. The RL row brings those pieces together. These two cases show why checking only the best-looking example gives a misleading impression of reliability. The bars are traced from the <a href="/assets/lab/qual.png">project figure</a>, so use them to inspect event structure, not to reproduce exact scores.</p>
+<h2>A counterexample in ten seconds</h2>
+<p>Consider a separate, <strong>constructed</strong> example. Suppose the reference is [0, 4) and [5, 10) seconds. A model returns [0, 10). Treat the intervals on each side as a set of covered times. Their intersection lasts nine seconds and their union lasts ten.</p>
+<pre><code class="language-text">Reference   ████·█████     2 events
+Prediction  ██████████     1 event
+Overlap     9 / 10 = 0.90
+</code></pre>
+<p>Shrink the gap to a tenth of a second and the overlap rises to 0.99. The event count is still wrong. Conversely, returning [0, 1) and [1, 2) as two entries would give the right number of entries while missing the later event entirely.</p>
+<p>The paper separates the questions. <strong>Count Accuracy</strong> checks whether the predicted number matches the reference. <strong>Effective Temporal F1</strong> requires the right count and evaluates localization. The coverage arithmetic above illustrates what can go wrong with overlap alone. It is not an implementation of EtF1.</p>
+<h2>What training needs to teach</h2>
+<p>The <a href="https://insomniaaac.github.io/OMTG/">training recipe</a> starts from a Qwen3-VL baseline. SFT on OMTG-56K teaches the model to emit multiple intervals. During GRPO, temporal supervision addresses overlap and counting. A caption reward also checks whether intermediate descriptions account for the occurrences and distinguish them in context. A useful caption can say <em>what changed between visits</em>.</p>
+<table>
+<thead>
+<tr>
+<th>Training stage</th>
+<th style="text-align:right">EtF1 on OMTG Bench</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Starting model</td>
+<td style="text-align:right">0.21</td>
+</tr>
+<tr>
+<td>After SFT</td>
+<td style="text-align:right">34.81</td>
+</tr>
+<tr>
+<td>After RL</td>
+<td style="text-align:right">43.65</td>
+</tr>
+</tbody>
+</table>
+<p>These are the <a href="https://insomniaaac.github.io/OMTG/">reported results</a>. The last step adds 8.84 points across the benchmark. The lake example is a reminder that this aggregate gain does not guarantee recall of a short final event in any particular clip.</p>
+<h2>A practical evaluation habit</h2>
+<p>When reviewing a failure, first mark each return to the action. Then label each error as a missed event, a spurious split, a merge across a gap, or a boundary shift. That small change in workflow tells you whether to investigate event enumeration or timestamp precision next.</p>
+<p><a href="https://arxiv.org/abs/2606.06294">Paper</a> · <a href="https://insomniaaac.github.io/OMTG/">Project and figures</a> · <a href="https://huggingface.co/datasets/insomnia7/omtg56k">Training dataset</a></p>
+
+  <hr><a href="/#publications">Explore the research →</a></article></main>
+<footer>Qi Xu · 徐淇 <a href="#top">Back to top ↑</a></footer></body></html>
