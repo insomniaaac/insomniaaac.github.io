@@ -14,14 +14,45 @@
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap head">
 <a class="brand" href="/#top" aria-label="Qi Xu home"><svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true"><path d="M5 20 6 5 16 12Q20 11 24 12L34 5 35 21Q36 34 20 35 4 34 5 20Z" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M14 20v4m12-4v4m-8 2 2 2 2-2" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>Qi Xu</a>
-<nav aria-label="Main"><a href="/#research">Research</a><a href="/#play">Play</a><a href="/blog/">Writing</a><a href="/#biography">About</a><a href="/#contact">Contact</a></nav>
-<a class="cv" href="/assets/qixu-cv.pdf">CV ↗</a>
-<button class="menu" aria-expanded="false" aria-label="Toggle navigation">☰</button>
+<button class="menu" aria-expanded="false" aria-controls="sections">Menu</button>
+<nav aria-label="Main" id="sections">
+  <a href="/#news">News</a>
+  <a href="/#research">Research</a>
+  <a href="/#experience">Experience</a>
+  <a href="/#education">Education</a>
+  <a href="/#contact">Contact</a>
+</nav>
+<div class="resources">
+  <a href="/#publications">Papers</a>
+  <a href="/blog/">Writing</a>
+  <a class="cv" href="/assets/qixu-cv.pdf">CV ↗</a>
+</div>
 </div></header>
-<script>const menu=document.querySelector('.menu');function navState(show){menu.setAttribute('aria-expanded',show);document.querySelector('nav').classList.toggle('open',show)}
-menu.onclick=()=>navState(menu.getAttribute('aria-expanded')!=='true');document.querySelector('nav').onclick=()=>navState(false);document.addEventListener('keydown',e=>{if(e.key==='Escape')navState(false)})</script>
+<script>
+document.documentElement.classList.add('js')
+const menu=document.querySelector('.menu')
+function toggleMenu(open){
+  menu.setAttribute('aria-expanded',String(open))
+  document.querySelector('#sections').classList.toggle('open',open)
+}
+const sections=document.querySelector('#sections')
+menu.onclick=e=>{
+  const open=menu.getAttribute('aria-expanded')!=='true'
+  toggleMenu(open)
+  if(open&&e.detail===0)sections.firstElementChild.focus()
+}
+sections.addEventListener('keydown',e=>{
+  if(menu.getAttribute('aria-expanded')!=='true'||!['ArrowUp','ArrowDown'].includes(e.key))return
+  e.preventDefault()
+  const links=Array.from(sections.children)
+  links[(links.indexOf(e.target)+(e.key==='ArrowDown'?1:-1)+links.length)%links.length].focus()
+})
+document.addEventListener('click',e=>{if(!menu.contains(e.target))toggleMenu(false)})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){toggleMenu(false);menu.focus()}})
+document.addEventListener('focusin',e=>{if(!e.target.closest('#sections,.menu'))toggleMenu(false)})
+</script>
 <main id="main"><article class="post">
-  <a href="/blog/">← Research notes</a> &nbsp; / &nbsp; <time>2026-12-28</time>
+  <a href="/blog/">← Writing</a> &nbsp; / &nbsp; <time>2026-12-28</time>
   <h1>When 90% overlap misses an event</h1><p class="lead">What a short gap between two video moments tells us about temporal grounding.</p><p>A man stands by a lake, talking to the camera. The video cuts away and returns to him. If you ask an editor for <strong>every</strong> appearance of that action, a single long clip forces the editor to find the cuts all over again.</p>
 <p>This is the difference between finding a relevant part of a video and enumerating the moments it contains. In <a href="https://arxiv.org/abs/2606.06294">Towards One-to-Many Temporal Grounding</a>, one query can have several disjoint answers. The gap between them carries information.</p>
 <h2>Read the gaps</h2>

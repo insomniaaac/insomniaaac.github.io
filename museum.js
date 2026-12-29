@@ -2,104 +2,144 @@
 const $=s=>document.querySelector(s)
 const $$=s=>[...document.querySelectorAll(s)]
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
-const sky=$('.sky')
-let random=751
-const rand=()=> (random=(random*16807)%2147483647)/2147483647
-sky.innerHTML=Array.from({length:184},()=>`<i style="left:${rand()*100}%;top:${rand()*100}%;opacity:${.13+rand()*.85}"></i>`).join('')
 const motion=(node,frames,ms=520,delay=0)=>{
  if(reduced.matches)return Promise.resolve()
  return node.animate(frames,{duration:ms,delay,easing:'cubic-bezier(.22,.8,.18,1)',fill:'backwards'}).finished.catch(()=>{})
 }
-$$('.intro > *').forEach((node,i)=>motion(node,[{opacity:0,transform:'translateY(13px)'},{opacity:1,transform:'none'}],670,50*i))
-const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
- if(!entry.isIntersecting)return
- observer.unobserve(entry.target)
- motion(entry.target,[{clipPath:'inset(0 0 18% 0)',transform:'translateY(30px)'},{clipPath:'inset(0)',transform:'none'}],860)
-}),{threshold:.08})
-$$('.feature').forEach(a=>observer.observe(a))
-
-const modal=$('dialog'),banner=$('.banner')
-let opener=null,source=null,closing=false
-const cards=new Map($$('.feature').map(a=>[a.hash,a]))
-async function fly(from,to,opening){
- const first=from.getBoundingClientRect(),last=to.getBoundingClientRect()
- if(first.bottom<0||first.top>innerHeight||last.bottom<0||last.top>innerHeight||reduced.matches)return
- if(from.style.visibility==='hidden')return
- const copy=from.cloneNode(true)
- copy.setAttribute('aria-hidden','true')
- Object.assign(copy.style,{position:'fixed',margin:'0',top:'0',left:'0',pointerEvents:'none',zIndex:10})
- modal.append(copy)
- from.style.visibility='hidden'
- to.style.visibility='hidden'
- const frame=r=>({width:r.width+'px',height:r.height+'px',transform:`translate(${r.left}px,${r.top}px)`})
- const duration=opening?610:410
- // Move the sculpture within the expanding crop as well as moving the frame.
- if(copy.classList.contains('room')){
-   const style=node=>{
-     const cs=getComputedStyle(node.querySelector('.art i'))
-     return {width:cs.width,top:cs.top,left:cs.left}
-   }
-   const artFrames=[style(from),style(to)]
-   copy.querySelectorAll('.art i').forEach(i=>motion(i,artFrames,duration))
+const modal=$('dialog')
+let opener=null,closing=false
+const trail=['omtg','videozero','hici','watch','siu3r','3drae','supir','rgbtir','emoflow','mogefi','jewam']
+const next=document.createElement('div')
+next.className='next-step'
+$('.sheet').append(next)
+function continuation(key){
+ const following=trail[trail.indexOf(key)+1]
+ const label=following?$('.paper[data-paper="'+following+'"]').dataset.short:'After hours with Beta'
+ next.innerHTML='<button>Return to papers</button><a href="'+(following?'#work-'+following:'#home')+'">'+label+' →</a>'
+ if(history.state?.depth)next.querySelector('button').textContent='Back to overview'
+ next.querySelector('button').onclick=()=>{
+  if(history.state?.depth)history.go(-history.state.depth)
+  else {history.replaceState(null,'','#publications');hide().then(()=>$('#publications').scrollIntoView())}
  }
- const typeSize=el=>({fontSize:getComputedStyle(el.querySelector('strong')).fontSize})
- motion(copy.querySelector('strong'),[typeSize(from),typeSize(to)],duration)
- copy.querySelector('b').hidden=true
- await motion(copy,[frame(first),frame(last)],duration)
- copy.remove()
- from.style.visibility=to.style.visibility=''
+ if(!following)next.querySelector('a').onclick=e=>{
+  if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
+  e.preventDefault()
+  history.replaceState({...history.state,sheetY:modal.scrollTop},'',location.href)
+  history.pushState({afterHours:true},'','#home')
+  route()
+ }
+}
+function mountStudio(paper){
+ const studio=paper.querySelector('.studio')
+ if(!studio||studio.hasChildNodes())return
+ import('/studio.js').then(mod=>{
+   if(!studio.hasChildNodes())mod.mount(paper.dataset.paper,studio)
+ })
 }
 function show(hash,via){
  const key=hash.slice(6)
  const paper=$$('.paper').find(p=>p.dataset.paper===key)
  if(!paper||modal.open)return
  opener=via||$('.row[data-id="'+key+'"] a')
- source=via?.querySelector('.cover')||null
- const poster=cards.get(hash)?.querySelector('.cover')
- banner.replaceChildren(...(poster?[poster.cloneNode(true)]:[]))
  paper.hidden=false
  $('#companion').hidden=key!=='siu3r'
- $('#detail-title').textContent=paper.querySelector('.paper-tag-venue').textContent+' / Research'
+ $('#detail-title').textContent=paper.dataset.short+' · '+paper.dataset.venue+(key==='siu3r'?' Spotlight':'')
+ if(!paper.querySelector('.byvenue')){
+   const venue=document.createElement('span')
+   venue.className='byvenue'
+   venue.textContent=$('#detail-title').textContent
+   paper.querySelector('.paper-body').prepend(venue)
+ }
+ modal.dataset.work=key
+ continuation(key)
+ modal.classList.toggle('playing',location.hash==='#play')
+ $('#share').textContent='Copy link'
+ if(location.hash!=='#play')mountStudio(paper)
+ window.hydrate?.(paper)
+ if(key==='siu3r')window.hydrate?.($('#companion'))
  modal.showModal()
+ if(!reduced.matches) {
+  const cat=document.createElement('img')
+  cat.src='/assets/stills/pounce.svg';cat.alt='';cat.className='pounce'
+  $('.sheet-top').append(cat)
+  cat.animate([{transform:'translate(-45px,12px) rotate(-12deg)',opacity:0},{transform:'translate(0,-4px)',opacity:1,offset:.44},{transform:'translate(14px,0px)',opacity:1,offset:.73},{transform:'translate(32px,9px)',opacity:0}],{duration:690,easing:'ease-in-out'}).finished.finally(()=>cat.remove())
+ }
  modal.scrollTop=0
- $('.sheet-top button').focus({preventScroll:true})
- if(source)fly(source,banner.firstChild,true)
- else motion(modal,[{opacity:.3,transform:'translateY(34px)'},{opacity:1,transform:'none'}],430)
- motion(paper,[{opacity:0,transform:'translateY(15px)'},{opacity:1,transform:'none'}],500,source?170:0)
+ paper.querySelector('h3').focus({preventScroll:true})
+ const saved=history.state?.sheetY
+ if(saved){
+  // WebKit may reset a reopened dialog's scroll when it finishes focusing.
+  next.querySelector('a').focus({preventScroll:true})
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+   if(modal.open&&modal.dataset.work===key)modal.scrollTop=saved
+  }))
+ }
+ motion(modal,[{opacity:.62,transform:'translateY(24px) scale(.97)'},{opacity:1,transform:'none'}],430)
+ motion(paper,[{opacity:.8,transform:'translateY(10px)'},{opacity:1,transform:'none'}],420)
 }
 async function hide(){
  if(closing||!modal.open)return
  closing=true
  const paper=$('.paper:not([hidden])')
  $$('.player button[aria-label="Pause views"]').forEach(b=>b.click())
- if(source&&source.style.visibility!=='hidden'&&modal.scrollTop<110){
-   modal.classList.add('returning')
-   await fly(banner.firstChild,source,false)
-   modal.classList.remove('returning')
- }else await motion(modal,[{opacity:1,transform:'none'},{opacity:0,transform:'translateY(26px)'}],210)
+ if(run){cancelAnimationFrame(run);run=0;start.textContent='▶ Play'}
+ await motion(modal,[{opacity:1,transform:'none'},{opacity:0,transform:'translateY(26px)'}],210)
  modal.close()
  paper.hidden=true
- banner.replaceChildren()
- opener?.focus({preventScroll:true})
+ if(!modal.contains(opener))opener?.focus({preventScroll:true})
  closing=false
 }
 function dismiss(){
- if(history.state?.fromGallery)history.back()
+ if(history.state?.depth>1&&location.hash!=='#play')history.go(-history.state.depth)
+ else if(history.state?.fromGallery)history.back()
  else {history.replaceState(null,'',location.pathname);hide()}
 }
+// WebKit can adjust the scroll position when a tap changes keyboard focus.
+let press
+document.addEventListener('pointerdown',e=>{
+ press={anchor:e.target.closest('a'),y:scrollY}
+},true)
+document.addEventListener('pointercancel',()=>{press=null})
 document.addEventListener('click',e=>{
- const a=e.target.closest('a[href^="#work-"]')
+ const a=e.target.closest('a[href^="#work-"],a[href="#play"]')
  if(!a||e.button||e.metaKey||e.altKey||e.ctrlKey||e.shiftKey)return
  e.preventDefault()
- history.replaceState({...history.state,y:scrollY},'',location.href)
- history.pushState({fromGallery:true},'',a.hash)
- show(a.hash,a)
+ const origin=e.detail&&press?.anchor===a&&Math.abs(press.y-scrollY)<20?press.y:scrollY
+ press=null
+ history.replaceState({...history.state,y:origin,sheetY:modal.open?modal.scrollTop:0},'',location.href)
+ const first=modal.open?history.state?.entry:a.getAttribute('href')
+ const depth=modal.open?(history.state?.depth?history.state.depth+1:0):1
+ history.pushState({fromGallery:true,depth,entry:first},'',a.hash)
+ if(modal.open||a.hash==='#play')route()
+ else show(a.hash,a)
 })
 $$('.dismiss').forEach(b=>b.onclick=dismiss)
 modal.oncancel=e=>{e.preventDefault();dismiss()}
 modal.onclick=e=>{if(e.target===modal)dismiss()}
+function revealGame(){
+ if(location.hash!=='#play'||!modal.open)return
+ modal.classList.add('playing')
+ $('#play').open=true
+ modal.scrollTop=0
+ start.focus({preventScroll:true})
+}
 function route(){
- if(location.hash.startsWith('#work-')){
+ if(closing)return
+ if(location.hash==='#play'){
+   if(modal.open&&modal.dataset.work!=='omtg'){hide().then(route);return}
+   if(!modal.open)show('#work-omtg')
+   requestAnimationFrame(revealGame)
+ }else if(location.hash.startsWith('#work-')){
+   if(modal.open&&modal.dataset.work!==location.hash.slice(6)){
+     hide().then(route);return
+   }
+   if(modal.open&&modal.dataset.work==='omtg'&&modal.classList.contains('playing')){
+     modal.classList.remove('playing')
+     mountStudio($('[data-paper=omtg]'))
+     $('#play').open=false
+     modal.scrollTop=0
+     $('.paper:not([hidden]) h3').focus({preventScroll:true})
+   }
    if(!modal.open){
     const key=location.hash.slice(6)
     if(!history.state?.fromGallery){
@@ -107,14 +147,22 @@ function route(){
     }
     show(location.hash)
    }
+ }else if(location.hash==='#home'&&history.state?.afterHours){
+   hide().then(()=>{
+    $('#home').scrollIntoView()
+    const h=$('#home h2');h.tabIndex=-1;h.focus({preventScroll:true})
+   })
  }else if(modal.open){
    const y=history.state?.y
    if(Number.isFinite(y))window.scrollTo(0,y)
    hide().then(()=>{if(Number.isFinite(y))window.scrollTo(0,y)})
  }
 }
+$('#share').onclick=async()=>{
+ try {await navigator.clipboard.writeText(location.href);$('#share').textContent="Copied"}
+ catch {prompt('Copy this link',location.href)}
+}
 addEventListener('popstate',route)
-route()
 
 // A damped series of ballistic arcs. Contact times are exactly the knots below.
 const ball=$('#ball'),shadow=$('#shadow'),game=$('.game'),slider=$('.evidence input')
@@ -172,6 +220,12 @@ $$('[data-answer]').forEach(btn=>btn.onclick=()=>{
  draw(3.48)
  start.textContent='↻ Replay'
 })
+const ending=$('#home')
+const late=new IntersectionObserver(([entry])=>{
+ if(entry.isIntersecting&&!reduced.matches){late.disconnect();import('/nightlife.js')}
+},{rootMargin:'350px'})
+late.observe(ending)
+reduced.addEventListener('change',()=>{if(!reduced.matches){late.unobserve(ending);late.observe(ending)}})
 const cat=$('#kitten')
 function pet(){
  const node=document.createElement('div')
@@ -181,6 +235,18 @@ function pet(){
  motion(node,[{opacity:0,transform:'translateY(9px)'},{opacity:1,transform:'translateY(0)'}],280)
  setTimeout(()=>node.remove(),2150)
 }
+route()
 cat.ondblclick=pet
 cat.addEventListener('keydown',e=>{if(e.key==='Enter')pet()})
 })()
+
+// Keep the five section links visible at every breakpoint.
+function highlightSection(){
+ const links = document.querySelectorAll('nav a')
+ links.forEach(a=>{
+  if (a.hash===location.hash || (a.hash==='#experience' && location.hash==='#biography')) a.setAttribute('aria-current','location')
+  else a.removeAttribute('aria-current')
+ })
+}
+addEventListener('hashchange',highlightSection)
+highlightSection()

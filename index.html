@@ -2,72 +2,353 @@
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Qi Xu studies video understanding, spatial reasoning and multimodal post-training at Westlake University.">
-<title>Multimodal research · Qi Xu</title>
+<meta name="description" content="I’m a PhD student at Westlake University. At rednote Dots, I work on large-scale foundation model post-training and tool use for general-purpose agents. My goal is to help agents perceive and act in the physical world.">
+<title>Qi Xu · Westlake University</title>
 <link rel="icon" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/favicon.png">
 <link rel="stylesheet" href="/styles.css">
 <script defer src="/labs.js"></script>
-<script defer src="/cat.js"></script><script defer src="/museum.js"></script>
+<script defer src="/cat.js"></script><script defer src="/day.js"></script><script defer src="/museum.js"></script><script defer src="/science.js"></script>
 </head>
 <body id="top" class="portfolio">
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap head">
 <a class="brand" href="/#top" aria-label="Qi Xu home"><svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true"><path d="M5 20 6 5 16 12Q20 11 24 12L34 5 35 21Q36 34 20 35 4 34 5 20Z" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M14 20v4m12-4v4m-8 2 2 2 2-2" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>Qi Xu</a>
-<nav aria-label="Main"><a href="/#research">Research</a><a href="/#play">Play</a><a href="/blog/">Writing</a><a href="/#biography">About</a><a href="/#contact">Contact</a></nav>
-<a class="cv" href="/assets/qixu-cv.pdf">CV ↗</a>
-<button class="menu" aria-expanded="false" aria-label="Toggle navigation">☰</button>
+<button class="menu" aria-expanded="false" aria-controls="sections">Menu</button>
+<nav aria-label="Main" id="sections">
+  <a href="/#news">News</a>
+  <a href="/#research">Research</a>
+  <a href="/#experience">Experience</a>
+  <a href="/#education">Education</a>
+  <a href="/#contact">Contact</a>
+</nav>
+<div class="resources">
+  <a href="/#publications">Papers</a>
+  <a href="/blog/">Writing</a>
+  <a class="cv" href="/assets/qixu-cv.pdf">CV ↗</a>
+</div>
 </div></header>
-<script>const menu=document.querySelector('.menu');function navState(show){menu.setAttribute('aria-expanded',show);document.querySelector('nav').classList.toggle('open',show)}
-menu.onclick=()=>navState(menu.getAttribute('aria-expanded')!=='true');document.querySelector('nav').onclick=()=>navState(false);document.addEventListener('keydown',e=>{if(e.key==='Escape')navState(false)})</script>
+<script>
+document.documentElement.classList.add('js')
+const menu=document.querySelector('.menu')
+function toggleMenu(open){
+  menu.setAttribute('aria-expanded',String(open))
+  document.querySelector('#sections').classList.toggle('open',open)
+}
+const sections=document.querySelector('#sections')
+menu.onclick=e=>{
+  const open=menu.getAttribute('aria-expanded')!=='true'
+  toggleMenu(open)
+  if(open&&e.detail===0)sections.firstElementChild.focus()
+}
+sections.addEventListener('keydown',e=>{
+  if(menu.getAttribute('aria-expanded')!=='true'||!['ArrowUp','ArrowDown'].includes(e.key))return
+  e.preventDefault()
+  const links=Array.from(sections.children)
+  links[(links.indexOf(e.target)+(e.key==='ArrowDown'?1:-1)+links.length)%links.length].focus()
+})
+document.addEventListener('click',e=>{if(!menu.contains(e.target))toggleMenu(false)})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){toggleMenu(false);menu.focus()}})
+document.addEventListener('focusin',e=>{if(!e.target.closest('#sections,.menu'))toggleMenu(false)})
+</script>
 <main id="main"><section id="space" aria-label="Introduction">
-  <div class="sky" aria-hidden="true"></div>
   <div class="wrap observatory">
     <div class="intro">
-      <p class="affiliation"><i></i>Westlake University <span>·</span> rednote dots</p>
       <h1>Qi Xu <small lang="zh">徐淇</small></h1>
-      <p class="vision">Towards general intelligence<br> for the <em>physical world.</em></p>
-      <p class="bio">I’m a PhD student advised by <a href="https://ethliup.github.io/">Peidong Liu</a>. I study how models understand 3D scenes and events in video, and how post-training brings these skills together.</p>
-      <div class="actions"><a class="enter" href="#research">Explore research <b>↓</b></a><a href="/#publications">All papers ↗</a></div>
+      <details class="pronounce"><summary>Qí Xú · /t͡ɕʰi˧˥ ɕy˧˥/</summary><p>Qi sounds close to “chee.” For Xu, start with a soft “sh” and say “ee” with rounded lips. Both syllables rise in pitch.</p></details>
+      <p class="beta-note">I have a little cat named <a href="#home">Beta</a>, whom I love dearly.</p>
+      <p class="bio">I’m a PhD student at Westlake University. At rednote Dots, I work on large-scale foundation model post-training and tool use for general-purpose agents. My goal is to help agents perceive and act in the physical world.</p>
+      <div class="actions"><a class="enter" href="/#publications">Papers ↓</a><a href="/assets/qixu-cv.pdf">CV ↗</a><a href="mailto:insomniaaac@qq.com">Email</a></div>
     </div>
     <div class="sculpture">
-      <div class="orbit" aria-hidden="true"></div>
-      <canvas id="kitten" tabindex="0" aria-label="3D cat. Drag horizontally or use arrow keys to rotate. Home resets the camera."></canvas>
-      <div class="modes" role="group" aria-label="Representation"><button data-layer="0">Points</button><button data-layer="1">Parts</button><button data-layer="2">Tokens</button></div>
-      <div class="instructions"><output></output> <span>·</span> Drag to rotate <button id="reset-cat">Reset</button><button id="freeze">Pause</button></div>
+      <div class="window"><i class="vapour" aria-hidden="true"></i>
+      <svg class="day-story" role="img" aria-label="Beta watches a swallow fly over the lake as I sketch its flight." viewBox="0 0 800 610"><ellipse cx="444" cy="464" rx="175" ry="23" fill="#703749"/><g transform="translate(412 213) rotate(0) scale(1)" ><g class="breath"><path d="M-61 41Q-99 95-79 145L-90 141  -78 161-82 163Q-74 178-59 183L-58 226Q-94 225-84 249L-45 253 9 240Q79 275 147 239Q201 212 167 129Q150 74 69 10Z" fill="#56769b" stroke="#152d54" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M-62 39Q-101 95-78 143L-85 143-73 158-75 164-52 186-50 224-41 246 7 236 8 146 19 142Q26 115 14 77Z" fill="#efb25c" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M-56 52Q-90 91-74 123L-68 112-64 144-51 136-35 158-19 127-7 142 8 103 25 101 41 59Z" fill="#fff0c6" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M-55 206L-55 227Q-84 227-84 243Q-87 258-41 251L-28 211Z" fill="#fff0c6" stroke="#152d54" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M-22 126Q-38 144-30 179L-25 226Q-57 230-53 248Q-49 264-10 258L12 245 34 170 44 143Z" fill="#ffd98c" stroke="#152d54" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M-29 216L-24 229Q-56 229-52 247Q-42 263-12 256L9 243 9 216Z" fill="#fff0c6" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M-41 252Q-43 242-36 240M-29 255Q-30 243-23 242M-76 247Q-76 239-70 237" fill="none" stroke="#efa652" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 56Q112 53 138 111L139 132 128 137Q137 156 144 177Q99 146 78 171L56 198 31 179 42 166 8 155 28 146-12 130 17 122-4 99 19 94 7 77Z" fill="#93b2cd" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M81 62Q143 90 165 171L136 154 149 184Q76 185 39 220L49 192 16 196 37 177 22 151 53 158 38 129 77 140 51 111 104 126 77 95 117 110Z" fill="#36577c" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M39 218Q31 156 90 150Q141 147 144 207L144 229Q110 256 27 249Q12 247 17 231Z" fill="#56769b" stroke="#152d54" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 218Q40 216 51 225L94 230 86 250 21 250Q6 237 28 218Z" fill="#fff0c6" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 232Q22 237 25 246M40 232Q34 237 36 248" fill="none" stroke="#efa652" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M41 78l1 3" fill="none" stroke="#17294566" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M86.92317992540403 91l2 4" fill="none" stroke="#fff2cb66" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M62.326425383008115 104l3 5" fill="none" stroke="#fff2cb66" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.391251927042838 117l4 6" fill="none" stroke="#17294566" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.924105430433947 130l5 7" fill="none" stroke="#fff2cb66" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M67.5187286160391 143l6 8" fill="none" stroke="#fff2cb66" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M91.3334783743114 156l7 9" fill="none" stroke="#17294566" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M45.55400094569455 169l1 10" fill="none" stroke="#fff2cb66" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.6142270577519753 182l2 3" fill="none" stroke="#fff2cb66" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M32.9205612808659 195l3 4" fill="none" stroke="#17294566" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M89.03801843027631 208l4 5" fill="none" stroke="#fff2cb66" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M85.44379507438182 84l5 6" fill="none" stroke="#fff2cb66" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M29.34985462552545 97l6 7" fill="none" stroke="#17294566" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.381663171538058 110l7 8" fill="none" stroke="#fff2cb66" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M59.885077241586735 123l1 9" fill="none" stroke="#fff2cb66" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M101.71994853441262 136l2 10" fill="none" stroke="#17294566" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M71.78412639298544 149l3 3" fill="none" stroke="#fff2cb66" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.640338427940584 162l4 4" fill="none" stroke="#fff2cb66" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M27.282932445325045 175l5 5" fill="none" stroke="#17294566" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M85.71464489066872 188l6 6" fill="none" stroke="#fff2cb66" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M103.7797787553356 201l7 7" fill="none" stroke="#fff2cb66" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M54.68966672283407 214l1 8" fill="none" stroke="#17294566" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M17.075238836013206 90l2 9" fill="none" stroke="#fff2cb66" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M51.55301709113289 103l3 10" fill="none" stroke="#fff2cb66" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M105.56993795620753 116l4 3" fill="none" stroke="#17294566" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M95.90059772433393 129l5 4" fill="none" stroke="#fff2cb66" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M39.29361426307552 142l6 5" fill="none" stroke="#fff2cb66" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M26.17982317492867 155l7 6" fill="none" stroke="#17294566" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M78.71490498565001 168l1 7" fill="none" stroke="#fff2cb66" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M115.99963132094516 181l2 8" fill="none" stroke="#fff2cb66" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M81.07462113085262 194l3 9" fill="none" stroke="#17294566" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M30.334576851112445 207l4 10" fill="none" stroke="#fff2cb66" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M45.0004747800878 83l5 3" fill="none" stroke="#fff2cb66" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M103.61973235360443 96l6 4" fill="none" stroke="#17294566" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M115.74224619708174 109l7 5" fill="none" stroke="#fff2cb66" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M63.90801128278876 122l1 6" fill="none" stroke="#fff2cb66" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M31.055652837149253 135l2 7" fill="none" stroke="#17294566" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M33.32624642807898 148l3 8" fill="none" stroke="#fff2cb66" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M84.64301751384573 161l4 9" fill="none" stroke="#fff2cb66" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M69.01922905820997 174l5 10" fill="none" stroke="#17294566" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.550729005254212 187l6 3" fill="none" stroke="#fff2cb66" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.45096316239362 200l7 4" fill="none" stroke="#fff2cb66" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M60.434858598271504 213l1 5" fill="none" stroke="#17294566" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M92.75906511425578 89l2 6" fill="none" stroke="#fff2cb66" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M53.25117340114111 102l3 7" fill="none" stroke="#fff2cb66" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5000450172823605 115l4 8" fill="none" stroke="#17294566" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M26.034687583461853 128l5 9" fill="none" stroke="#fff2cb66" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M84.1898250460614 141l6 10" fill="none" stroke="#fff2cb66" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M90.24392488994111 154l7 3" fill="none" stroke="#17294566" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M36.26311443787844 167l1 4" fill="none" stroke="#fff2cb66" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.555690575896172 180l2 5" fill="none" stroke="#fff2cb66" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M52.18626477735804 193l3 6" fill="none" stroke="#17294566" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M100.23381088152003 206l4 7" fill="none" stroke="#fff2cb66" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M78.84358677872814 82l5 8" fill="none" stroke="#fff2cb66" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M23.163530328014915 95l6 9" fill="none" stroke="#17294566" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M22.169396878238793 108l7 10" fill="none" stroke="#fff2cb66" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M78.99155610562869 121l1 3" fill="none" stroke="#fff2cb66" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M106.00097068238628 134l2 4" fill="none" stroke="#17294566" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M62.36833568075519 147l3 5" fill="none" stroke="#fff2cb66" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.15749120882078 160l4 6" fill="none" stroke="#fff2cb66" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M44.33994450825424 173l5 7" fill="none" stroke="#17294566" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M101.38454575031807 186l6 8" fill="none" stroke="#fff2cb66" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M101.31307047656693 199l7 9" fill="none" stroke="#fff2cb66" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M45.80750928103866 212l1 10" fill="none" stroke="#17294566" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M23.569696699750345 88l2 3" fill="none" stroke="#fff2cb66" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M71.07810605379404 101l3 4" fill="none" stroke="#fff2cb66" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M115.32432642268486 114l4 5" fill="none" stroke="#17294566" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M88.42089677943525 127l5 6" fill="none" stroke="#fff2cb66" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M34.17032694495102 140l6 7" fill="none" stroke="#fff2cb66" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M39.30437924118427 153l7 8" fill="none" stroke="#17294566" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M97.3334619361845 166l1 9" fill="none" stroke="#fff2cb66" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M118.73392196068404 179l2 10" fill="none" stroke="#fff2cb66" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M71.4813321385664 192l3 3" fill="none" stroke="#17294566" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M31.322099509754906 205l4 4" fill="none" stroke="#fff2cb66" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M25.86755373854458 81l5 5" fill="none" stroke="#fff2cb66" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M81.16776265004704 94l6 6" fill="none" stroke="#17294566" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M74.98283048475567 107l7 7" fill="none" stroke="#fff2cb66" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.5915880443477 120l1 8" fill="none" stroke="#fff2cb66" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.086202950164761 133l2 9" fill="none" stroke="#17294566" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M52.94644425963472 146l3 10" fill="none" stroke="#fff2cb66" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M92.90223056865516 159l4 3" fill="none" stroke="#fff2cb66" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M60.80117902686996 172l5 4" fill="none" stroke="#17294566" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.604971541439134 185l6 5" fill="none" stroke="#fff2cb66" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.820454066663885 198l7 6" fill="none" stroke="#fff2cb66" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M78.41146978034156 211l1 7" fill="none" stroke="#17294566" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M93.97224908186749 87l2 8" fill="none" stroke="#fff2cb66" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M43.64543405827171 100l3 9" fill="none" stroke="#fff2cb66" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.003318076035242 113l4 10" fill="none" stroke="#17294566" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M44.566308686885975 126l5 3" fill="none" stroke="#fff2cb66" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M97.50799797578753 139l6 4" fill="none" stroke="#fff2cb66" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M85.2908694338344 152l7 5" fill="none" stroke="#17294566" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M28.663032170371654 165l1 6" fill="none" stroke="#fff2cb66" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.088057866848608 178l2 7" fill="none" stroke="#fff2cb66" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M71.73621921336294 191l3 8" fill="none" stroke="#17294566" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M106.96098730943507 204l4 9" fill="none" stroke="#fff2cb66" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M70.03668184217582 80l5 10" fill="none" stroke="#fff2cb66" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M20.496477905799026 93l6 3" fill="none" stroke="#17294566" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M37.67785507100275 106l7 4" fill="none" stroke="#fff2cb66" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M96.179457975505 119l1 5" fill="none" stroke="#fff2cb66" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M105.73587630435503 132l2 6" fill="none" stroke="#17294566" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M52.915334728389965 145l3 7" fill="none" stroke="#fff2cb66" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M22.204752278296027 158l4 8" fill="none" stroke="#fff2cb66" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M63.383067133198104 171l5 9" fill="none" stroke="#17294566" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M113.37878401383932 184l6 10" fill="none" stroke="#fff2cb66" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M95.27894285454545 197l7 3" fill="none" stroke="#fff2cb66" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M39.06627304213602 210l1 4" fill="none" stroke="#17294566" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M34.55262076823393 86l2 5" fill="none" stroke="#fff2cb66" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M90.39325927216598 99l3 6" fill="none" stroke="#fff2cb66" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M120.4999321150195 112l4 7" fill="none" stroke="#17294566" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M79.18129098035493 125l5 8" fill="none" stroke="#fff2cb66" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M32.86869278766013 138l6 9" fill="none" stroke="#fff2cb66" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.8329556221751 151l7 10" fill="none" stroke="#17294566" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M76.5948111352312 164l1 3" fill="none" stroke="#fff2cb66" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M80.05009667186374 177l2 4" fill="none" stroke="#fff2cb66" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/></g><g class="tail"><path d="M139 205C217 248 166 306 71 288S-50 288-67 303" fill="none" stroke="#152d54" stroke-width="52" stroke-linecap="round" stroke-linejoin="round"/><path d="M139 205C217 248 166 306 71 288S-50 288-67 303" fill="none" stroke="#56769b" stroke-width="47" stroke-linecap="round" stroke-linejoin="round"/><path d="M150 206Q162 231 129 230M175 233Q166 256 143 249M174 278Q146 275 145 257M126 304Q104 287 107 272M85 301Q67 279 69 276" fill="none" stroke="#385276" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M38 282Q-29 267-67 303" fill="none" stroke="#152d54" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"/><path d="M23 272Q-21 262-57 290" fill="none" stroke="#56769b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M170 253Q159 298 67 280" fill="none" stroke="#93b2cd" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g><g class="head-turn"><path d="M-81-37Q-99-83-90-119Q-55-105-32-68Z" fill="#56769b" stroke="#142847" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M-82-52L-86-105-53-66Z" fill="#efa652" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M-90-26Q-72-95 7-83Q73-85 98-23Q109 10 93 43L103 41 78 62 83 68Q42 96-7 78L-16 88-36 68Q-82 68-91 41Q-120 33-106 12L-91-3Z" fill="#56769b" stroke="#152d54" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M-103 10Q-90-20-81-33L-74-27-54-36Q-41-42-29-24L-11-18-20-8 14-2 1 5Q33 20 63 9L49 25 80 25Q72 43 48 49L58 54Q20 81-8 67L-15 78-29 61Q-75 70-95 39Z" fill="#f4ba64" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M-91-7Q-95-48-58-64L-35-48Q-60-37-63-12L-66 1-89 18Z" fill="#fff0c6" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M-90-22Q-78-53-61-54L-33-38-15-34-24-22-44-16Z" fill="#f4ce85" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M-97 6Q-68-2-55 17Q-37 31-18 26L-28 35 0 40Q-27 63-56 58Q-105 50-107 28Q-111 11-97 6Z" fill="#fff2c8" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M-82-40Q-58-89 0-82L30-58-6-67-35-54-57-61Z" fill="#93b2cd" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M-69-59Q-50-58-25-42L-42-65-34-72-2-46-6-59 13-48 8-75-14-60-23-73-41-69-53-73Z" fill="#36527d" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M83-17Q62 6 23 1L56 15Q33 33 3 32L34 42 12 61Q55 59 82 37L70 35Q96 20 98 0L88 8 97-13Z" fill="#324e75" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M-24-16L10-28 0-14 29-24Q15-6-22-8ZM-19 1Q6 3 23-4L3 11Z" fill="#3a597c" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><g class="ear"><path d="M-5-49Q-7-86 38-124Q55-133 60-101L68-67Q74-48 59-27" fill="#56769b" stroke="#142847" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M4-49Q8-82 42-113Q53-107 50-76L38-49Z" fill="#ffdc8b" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M13-56Q14-74 41-102Q43-68 29-50Z" fill="#d97757" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M6-41L9-72 17-57 28-71 24-51 44-66 37-46Z" fill="#fff0c6" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M53-107Q61-72 53-57" fill="none" stroke="#93b2cd" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g><g class="lid"><path d="M-78-24Q-57-48-37-22Q-40 6-64 6Q-80 2-78-24" fill="#142847" stroke="#142847" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="-60" cy="-15" rx="15" ry="18" fill="#bede9c"/><ellipse cx="-61" cy="-18" rx="14" ry="13" fill="#6daca2"/><g class="pupil"><ellipse cx="-65" cy="-17" rx="9.5" ry="15" fill="#142847"/><ellipse cx="-69" cy="-25" rx="4.7" ry="4.7" fill="white"/><ellipse cx="-59" cy="-13" rx="1.9" ry="2.2" fill="#fff0c6"/></g><path d="M-83-30Q-70-23-69-29" fill="none" stroke="#142847" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M-110 13Q-104 8-91 15L-100 24Q-108 23-110 13Z" fill="#ed8061" stroke="#142847" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-100 23Q-95 37-79 28M-95 32L-94 36" fill="none" stroke="#142847" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M-71 20Q-124 4-163 6" fill="none" stroke="#fff0c6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M-72 26Q-124 23-157 31" fill="none" stroke="#fff0c6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M-73 32Q-124 42-151 56" fill="none" stroke="#fff0c6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M79 6l3 -4" fill="none" stroke="#14284750" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M-11.344473208144763 34.36945358314834l4 -3" fill="none" stroke="#ffdeb577" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M31.549947138851213 -35.83891357110531l5 -2" fill="none" stroke="#14284750" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M58.63426835567727 39.33405028166441l6 -1" fill="none" stroke="#ffdeb577" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M-24.203768501294604 -1.3217248113651454l7 -4" fill="none" stroke="#14284750" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M70.88040585408959 -16.53606255601827l8 -3" fill="none" stroke="#ffdeb577" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.489497476884786 46.55762661506967l9 -2" fill="none" stroke="#14284750" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.0447134546091483 -31.277815410423194l10 -1" fill="none" stroke="#ffdeb577" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M75.83945802823729 20.419227010435606l3 -4" fill="none" stroke="#14284750" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M-21.072532295534252 22.012520649507625l4 -3" fill="none" stroke="#ffdeb577" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M49.05730838152384 -32.0342912042782l5 -2" fill="none" stroke="#14284750" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M42.54269113095252 46.079973968693274l6 -1" fill="none" stroke="#ffdeb577" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M-17.9794739066499 -15.075150642863985l7 -4" fill="none" stroke="#14284750" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M77.79247164327757 -2.998606692427284l8 -3" fill="none" stroke="#ffdeb577" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M-2.928624866469846 40.34618269011055l9 -2" fill="none" stroke="#14284750" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M20.345888139374956 -35.654711844610866l10 -1" fill="none" stroke="#ffdeb577" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M66.74202540353657 33.08566278368443l3 -4" fill="none" stroke="#14284750" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M-24.956927690271684 7.709116808694324l4 -3" fill="none" stroke="#ffdeb577" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M63.883398511737845 -23.60624677139863l5 -2" fill="none" stroke="#14284750" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M24.561755149553758 47.95380381129088l6 -1" fill="none" stroke="#ffdeb577" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M-6.28750565239838 -26.26669577559401l7 -4" fill="none" stroke="#14284750" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M78.5302397986907 11.632713561117601l8 -3" fill="none" stroke="#ffdeb577" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M-15.7086443233773 29.959640612769885l9 -2" fill="none" stroke="#14284750" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M38.455932047998644 -34.968090390084164l10 -1" fill="none" stroke="#ffdeb577" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M52.81357972765382 42.45958416997756l3 -4" fill="none" stroke="#14284750" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M-22.525474981588125 -6.802046086293101l4 -3" fill="none" stroke="#ffdeb577" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M74.22596829358294 -11.579287509773867l5 -2" fill="none" stroke="#14284750" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.877210521511866 44.727758353092995l6 -1" fill="none" stroke="#ffdeb577" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.450868707610667 -33.535923743367654l7 -4" fill="none" stroke="#14284750" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M73.00402773492084 25.579325059861226l8 -3" fill="none" stroke="#ffdeb577" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M-23.29703059024189 16.660581236005523l9 -2" fill="none" stroke="#14284750" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M55.17340080033923 -29.301416274756427l10 -1" fill="none" stroke="#ffdeb577" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M35.74725319905179 47.40150378541584l3 -4" fill="none" stroke="#14284750" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.073739874796992 -19.75700113588934l4 -3" fill="none" stroke="#ffdeb577" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M78.8277821158508 2.5845977521708114l5 -2" fill="none" stroke="#14284750" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M-8.361221770541619 36.79399344307827l6 -1" fill="none" stroke="#ffdeb577" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M27.32250329906406 -35.99919223485953l7 -4" fill="none" stroke="#14284750" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M61.885597958598765 37.14588738050983l8 -3" fill="none" stroke="#ffdeb577" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M-24.77134469420279 2.0656289961726184l9 -2" fill="none" stroke="#14284750" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M68.46613048665067 -19.34352647485025l10 -1" fill="none" stroke="#ffdeb577" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M17.617616636863634 47.31068530824248l3 -4" fill="none" stroke="#14284750" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M-0.6291094291002395 -29.580952987149885l4 -3" fill="none" stroke="#ffdeb577" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M77.12944668117562 17.163656943143344l5 -2" fill="none" stroke="#14284750" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M-19.301168463417845 25.116932042485214l6 -1" fill="none" stroke="#ffdeb577" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M45.154934613105695 -33.35706804025902l7 -4" fill="none" stroke="#14284750" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M46.52649908388463 44.92637722754697l8 -3" fill="none" stroke="#ffdeb577" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M-19.952370035062984 -12.051063832502713l9 -2" fill="none" stroke="#14284750" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M76.71826610336012 -6.304895169703867l10 -1" fill="none" stroke="#ffdeb577" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M0.628496090613087 42.19816856957003l3 -4" fill="none" stroke="#14284750" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M16.1740964009469 -35.07970886490299l4 -3" fill="none" stroke="#ffdeb577" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M69.3374104673812 30.3856697369172l5 -2" fill="none" stroke="#14284750" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M-24.612777222821236 11.116029638369234l6 -1" fill="none" stroke="#ffdeb577" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M60.780464664096186 -25.9307259446292l7 -4" fill="none" stroke="#14284750" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M28.79377252008643 47.97500365010974l8 -3" fill="none" stroke="#ffdeb577" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="-85" cy="19" rx="1.2" ry="1.2" fill="#56769b"/><ellipse cx="-79" cy="22" rx="1.2" ry="1.2" fill="#56769b"/><ellipse cx="-73" cy="19" rx="1.2" ry="1.2" fill="#56769b"/><ellipse cx="-85" cy="22" rx="1.2" ry="1.2" fill="#56769b"/><ellipse cx="-79" cy="26" rx="1.2" ry="1.2" fill="#56769b"/><ellipse cx="-73" cy="29" rx="1.2" ry="1.2" fill="#56769b"/></g></g><g class="flight"><g transform="translate(0 0) rotate(-12) scale(0.82)" ><g class="swallow"><path d="M-20 0Q-41-5-59-29Q-22-20 1-7Q11-13 18-8L28-5 18-3Q4 13-12 7L-39 17-26 4-55 1Z" fill="#142847" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14 5Q8 3 15-3Q12 9-14 5" fill="#fff0c6" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><g class="wing"><path d="M-12 1Q7-26 49-37Q35-26 30-17L34-17 11 0Z" fill="#152d54" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M-5 0Q25-19 37-28L10 0Z" fill="#56769b" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></g><ellipse cx="14" cy="-6" rx="1.4" ry="1.4" fill="#fff0c6"/></g></g></g><g class="sketch"><path d="M-11 492Q100 459 244 487L416 610H0Z" fill="#152d54" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M-11 488Q100 457 244 484L408 609Q232 586 96 618L-5 553Z" fill="#dfad74" stroke="#152d54" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-11 484Q100 453 244 481L404 601Q232 579 96 612L-5 548Z" fill="#fff2c8" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 485L125 601M18 483L133 599" fill="none" stroke="#cf975f" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(101 510) rotate(9) scale(0.53)" ><g class="swallow"><path d="M-20 0Q-41-5-59-29Q-22-20 1-7Q11-13 18-8L28-5 18-3Q4 13-12 7L-39 17-26 4-55 1Z" fill="#142847" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14 5Q8 3 15-3Q12 9-14 5" fill="#fff0c6" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><g class="wing"><path d="M-12 1Q7-26 49-37Q35-26 30-17L34-17 11 0Z" fill="#152d54" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M-5 0Q25-19 37-28L10 0Z" fill="#56769b" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></g><ellipse cx="14" cy="-6" rx="1.4" ry="1.4" fill="#fff0c6"/></g></g><path d="M121 577l42-4m-32 9 43-4m-5-6 22-2" fill="none" stroke="#56769b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><g class="trace"><path d="M90 550C104 543 117 518 133 533S153 554 165 547" fill="none" stroke="#2146b6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g><text x="189" y="584" font-family="Georgia" font-size="19" font-style="italic" fill="#203c78">Qi</text></g><g class="cast"><path d="M0 0L45-6Q80-21 135 8L237 63 228 94 115 50 51 11Z" fill="#74342e" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></g><g class="hand"><g transform="translate(0 0) rotate(0) scale(1)" ><g class="pen-tip"><path d="M163 6Q148 2 135-9L114-27Q99-37 78-32L53-17Q37-10 38 1Q40 10 53 11Q45 18 56 24L66 26Q64 33 75 38L102 46Q122 48 133 54L151 63Z" fill="#ef9566" stroke="#142847" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M51 11Q58 7 68 11L92 21Q93 15 105 15L137 42L128 50Q117 46 99 45L72 36Q64 32 66 26L56 23Q47 18 51 11Z" fill="#bd6548" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M67 26Q65 32 74 36L90 41Q95 40 94 34L84 26L74 21Z" fill="#ef9566" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M51 10Q47 20 59 23L74 29Q84 29 81 20L62 6Z" fill="#ffc68c" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M51 11Q48 19 59 23L75 29Q82 30 82 24M66 26Q68 23 69 19M77 34l3-5" fill="none" stroke="#a9513b" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/><path d="M41-4Q34 4 46 9L62 16Q70 20 74 14L65 1 52-7Z" fill="#ffc68c" stroke="#a9513b" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M52 10l4-6M61 22l3-5M97 30q-2 8-6 11" fill="none" stroke="#a9513b" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/><g class="barrel"><g transform="translate(0 0) rotate(-22) scale(1)" ><path d="M0 0L20-6H144Q147-6 147-4V4Q147 6 144 6H20Z" fill="#2146b6" stroke="#142847" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 0L20-6Q17-3 20 0Q17 3 20 6Z" fill="#fff0c6" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 0L7-2 7 2Z" fill="#142847" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 2H127V6H20Z" fill="#152d54" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M21-3H126" fill="none" stroke="#83b5fe" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="125" y="-6" width="12" height="12" fill="#ffbf4e" rx="0"/><rect x="137" y="-6" width="9" height="12" fill="#ed8061" rx="2"/><path d="M129-4v8m4-8v8" fill="none" stroke="#ab5f36" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></g></g><path d="M161 8L131-15Q112-32 97-36L71-44Q63-47 56-43L34-28Q25-22 26-13Q28-7 34-8Q40-9 43-17L47-21L64-28L78-19Q87-10 82-2L65 8L87 26Q102 42 129 48L144 57" fill="#ffc68c" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M36-27L57-42Q63-46 71-43L95-35L69-39Q63-41 58-38Z" fill="#ffe4b1" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M34-9Q40-15 43-23L62-33Q69-34 81-22L97-13Q97-6 80 5L64-3L81-7Q83-15 64-28L46-21Q39-8 34-9" fill="#ef9566" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M161 8L131-15Q112-32 97-36L71-44Q63-47 56-43L34-28Q25-22 26-13Q28-7 34-8Q40-9 43-17L47-21L64-28L78-19" fill="none" stroke="#142847" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M58-39q4-2 7-1M39-27l3 3M98-31l6 3M86-20q7 5 13 5" fill="none" stroke="#a9513b" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/><path d="M29-15Q29-22 35-24L38-21Q35-14 30-13Z" fill="#ffe4b1" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><g class="thumb" transform="rotate(10 103 14)"><path d="M139 27Q129 19 123 10Q112-3 95-5L73-9Q62-13 50-10Q41-8 43 0Q46 7 58 8L74 10Q88 23 99 29Q110 36 122 35" fill="#ef9566" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M134 23Q119 1 96-5L73-9Q53-14 45-7Q43 0 55 3L74 5Q102 30 123 29Z" fill="#ffc68c" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M124 11Q113-3 95-5L73-9Q62-13 50-10Q41-8 43 0Q46 7 58 8L74 10Q88 23 99 29" fill="none" stroke="#142847" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M47-6Q52-10 61-7L60 0Q50 2 47-3Z" fill="#ffe8ca" stroke="#ce7960" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M73-5l-1 5m4-4-1 3M99 29q10 6 19 6M112 38l6 1" fill="none" stroke="#a9513b" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></g><g class="sleeve"><path d="M157-3Q139 10 129 56L267 153 323 79 189 6Z" fill="#2146b6" stroke="#142847" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M134 44L151 18Q164 60 244 79L268 120 257 151 129 56Z" fill="#152d54" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M156-4Q135 10 128 56L150 69Q152 26 179 5Z" fill="#365eda" stroke="#142847" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M162 1Q140 22 136 58" fill="none" stroke="#fff0c6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M181 7L248 54M164 45Q172 28 183 22" fill="none" stroke="#799ff1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g></g></g></g></svg><canvas hidden id="kitten" class="unpainted" tabindex="0" aria-label="3D cat. Drag horizontally or use arrow keys to rotate. Tap a part to select it. Home resets the camera."></canvas>
+      </div>
+      <div class="porch"><a href="#research">Research ↓</a><button id="explore" aria-expanded="false" aria-controls="kitten study-options">Explore in 3D</button><button id="freeze">Pause</button></div>
+      <div class="scope" id="study-options" hidden>
+        <div class="ask"><button id="whiskers">Can you still see Beta’s whiskers?</button><span>Drag to rotate</span></div>
+        <div class="tools">
+          <div class="modes" role="group" aria-label="Geometry"><button data-layer="0">Points</button><button data-layer="1">Voxels</button></div>
+          <button id="parts" aria-pressed="false" title="Overlay hand-labeled regions">Parts</button>
+          <select aria-label="Inspect a part" id="region"><option>All</option><option>Whiskers</option><option>Ears</option><option>Tail</option><option>Face</option><option>Paws</option><option>Legs</option><option>Body</option><option>Eyes</option></select>
+          <button id="reset-cat">Reset</button>
+        </div>
+        <label class="resolution" hidden>Coarse <input type="range" id="grain" min="0" max="4" value="1" aria-label="Voxel resolution"> Fine</label>
+        <div class="instructions"><output></output></div>
+      </div>
     </div>
-    <div class="legend"><span>01 / 03 &nbsp; Spatial perception</span><span>Cat study / Concept illustration · <a id="related" href="#work-siu3r">SIU3R ↗</a></span></div>
+    </div>
+</section>
+<div class="wrap overview"><section id="news" aria-labelledby="news-title">
+  <h2 id="news-title">News</h2>
+  <div class="news-list">
+        <article><time>Dec 2026</time><p><a href="#work-videozero">VideoZeroBench</a>, <a href="#work-mogefi">MoGeFi</a> and <a href="#work-jewam">JEWAM</a> were accepted to <strong>ICLR 2027</strong>.</p></article>
+    <article><time>2026</time><p><a href="#work-3drae">3DRAE</a> was accepted to <strong>NeurIPS 2026</strong>.</p></article>
+    <article><time>2026</time><p><a href="#work-supir">SupIR-GS</a> and <a href="#work-rgbtir">RGB–TIR GS</a> were accepted to <strong>ECCV 2026</strong>.</p></article>
+    <details><summary>4 more updates</summary>
+    <article><time>2026</time><p><a href="#work-omtg">OMTG</a> and <a href="#work-hici">HiCI</a> were accepted to <strong>ICML 2026</strong>.</p></article>
+    <article><time>2026</time><p>We released the <a href="#work-videozero">VideoZeroBench</a> code and data.</p></article>
+    <article><time>2026</time><p>Our survey <a href="#work-watch">Watch, Remember, Reason</a> is on arXiv.</p></article>
+    <article><time>2025</time><p><a href="#work-siu3r">SIU3R</a> received a <strong>NeurIPS 2025 Spotlight</strong>.</p></article>
+    </details>
   </div>
 </section>
-<section class="wrap gallery" id="research">
-  <p class="folio">02 / 03 &nbsp; Research gallery</p>
-  <div class="headline"><h2>Selected <em>works</em></h2><a href="#publications">Full index (09) ↓</a></div>
-  <div class="grid">
-    <a class="feature" href="#work-siu3r">
-      <div class="cover room"><div class="art"><i></i><i></i></div><strong>SIU3R</strong><small>01 &nbsp; / &nbsp; Reconstruction</small><b>↗</b></div>
-      <div class="credit">NeurIPS 2025 · Spotlight</div>
-      <h3>Can a model build a room and recognize what’s in it?</h3>
-    </a>
-    <a class="feature" href="#work-omtg">
-      <div class="cover film"><div class="art"><i></i><i></i><i></i></div><strong>OMTG</strong><small>02 &nbsp; / &nbsp; Time</small><b>↗</b></div>
-      <div class="credit">ICML 2026</div>
-      <h3>One query, many moments.</h3>
-    </a>
-    <a class="feature" href="#work-3drae">
-      <div class="cover views"><div class="art"><i></i><i></i><i></i></div><strong>3DRAE</strong><small>03 &nbsp; / &nbsp; Generation</small><b>↗</b></div>
-      <div class="credit">NeurIPS 2026</div>
-      <h3>A scene in 1,024 tokens.</h3>
-    </a>
+<section id="research" aria-labelledby="research-title">
+  <h2 id="research-title">Research</h2>
+  <article class="post-training">
+    <div>
+      <h3>Foundation Model Post-Training</h3>
+      <p>At Dots, I work on multi-domain SFT for foundation models and launch hero runs.</p>
+      <a href="#dots">My work at Dots ↓</a>
+    </div>
+    <svg viewBox="0 0 420 144" aria-hidden="true" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <g stroke="#2146b6">
+        <path d="M45 24C105 24 90 58 126 58H176 M45 58H176 M45 92C105 92 90 58 126 58H176 M242 58H326" stroke-width="4"/>
+        <path d="M145 51l8 7-8 7m148-14 8 7-8 7"/>
+        <g fill="#fffdf2"><rect x="23" y="12" width="44" height="24" rx="3"/><rect x="23" y="46" width="44" height="24" rx="3" fill="#fbbd45"/><rect x="23" y="80" width="44" height="24" rx="3" fill="#93c7ff"/>
+        <path d="M32 20h24m-24 8h12m-12 30h4m6 0h4m6 0h4M32 97l8-10 5 6 4-3 8 7"/>
+        <path d="M164 72l45-21 45 21-45 22z" fill="#8abdf5"/><path d="M164 57l45-21 45 21-45 22z"/><path d="M164 42l45-21 45 21-45 22z" fill="#ffbf4e"/><path d="M194 43l13 5 17-11"/>
+        <rect x="319" y="21" width="76" height="74" rx="9"/><path d="M319 39h76m-66-9h1m7 0h1m8 0h1M338 54l-10 9 10 9m13-18 10 9-10 9" stroke-width="3"/>
+        <circle cx="387" cy="83" r="20" fill="#ffbf4e"/><path d="M378 83l6 6 12-13" stroke-width="4"/></g>
+      </g>
+      <g font-size="17" text-anchor="middle" fill="#142847" font-family="DM,sans-serif" font-weight="600"><text x="51" y="134">Data mix</text><text x="209" y="134">Staged training</text><text x="357" y="134">Tool use</text></g>
+    </svg>
+  </article>
+  <div class="topics questions">
+    <article><button class="plate" type="button"><canvas aria-hidden="true" width="760" height="480"></canvas></button>
+      <h3>Agent Memory &amp; Reasoning</h3><div><p>How can an agent retrieve the right evidence from a long document or video?</p><div class="shortcuts"><a href="#work-omtg">OMTG</a><a href="#work-videozero">VideoZeroBench</a><a href="#work-watch">Watch, Remember, Reason</a><a href="#work-hici">HiCI</a></div></div></article>
+    <article><button class="plate" type="button"><canvas aria-hidden="true" width="760" height="480"></canvas></button>
+      <h3>Spatial Intelligence</h3><div><p>How can an agent build a consistent 3D scene from changing views and sensor signals?</p><div class="shortcuts"><a id="related" href="#work-siu3r">SIU3R</a><a href="#work-3drae">3DRAE</a><a href="#work-supir">SupIR-GS</a><a href="#work-rgbtir">RGB–TIR GS</a><a href="#work-emoflow">E-MoFlow</a></div></div></article>
+    <article><button class="plate" type="button"><canvas aria-hidden="true" width="760" height="480"></canvas></button>
+      <h3>Embodied Action &amp; Planning</h3><div><p>How can feedback guide a movement, or a predicted future help an agent plan a route?</p><div class="shortcuts"><a href="#work-jewam">JEWAM</a><a href="#work-mogefi">MoGeFi</a></div></div></article>
   </div>
 </section>
-<section id="play">
- <div class="wrap play-grid">
-  <div><p class="folio">03 / 03 &nbsp; Experiment</p>
-   <h2>Did you catch <em>every bounce?</em></h2>
-   <p>Watch the ball and count each time it touches the floor. Then inspect the timeline to see what you missed.</p>
-   <a href="#work-omtg">Explore OMTG ↗</a></div>
-  <div class="game">
-   <div class="game-head"><span>Counting events</span><span>Illustration · 3.6 s</span></div>
+<section id="experience" aria-labelledby="biography-title">
+ <div id="biography"><h2 id="biography-title">Experience</h2>
+ <div class="experience-list">
+  <article class="experience-item" id="dots"><div class="insignia dots"><img alt="" src="/assets/logos/dots.png" loading="lazy"></div><time datetime="2026-10">Oct 2026 – Present</time>
+    <h3>rednote · <a href="https://studio.dots.ai/">dots</a> Foundation Model Team</h3><p class="role">Talent Program Intern</p>
+    <p class="work">I’m responsible for tool use in general-purpose agents. I select and balance training data across domains and set hyperparameters for each stage.</p>
+    <details><summary>Details</summary><p>I handle training recovery and compare ablation results to choose which model version to keep.</p></details>
+  </article>
+  <article class="experience-item"><div class="insignia bytedance-color"><img alt="" src="/assets/logos/bytedance-color.png" loading="lazy"></div><time>Aug 2026 – Nov 2026</time>
+    <h3>ByteDance · Seed Model MaaS</h3><p class="role">Research Intern</p>
+    <p class="work">I built synthetic data pipelines for embodied captioning and automotive applications.</p>
+    <details><summary>Details</summary><p>The team was formerly part of Volcano Engine. I also contributed to model training for embodied captioning.</p><p>Mentored by Ke Wang and <a href="https://scholar.google.com/citations?user=tQ7-4r0AAAAJ&amp;hl=zh-CN">Xiongcai Luo</a>.</p></details>
+  </article>
+  <article class="experience-item"><div class="insignia tiktok"><img alt="" src="/assets/logos/tiktok.png" loading="lazy"></div><time>Sep 2025 – Mar 2026</time>
+    <h3>ByteDance · TikTok Global Live</h3><p class="role">Research Intern, LLM Strategy</p>
+    <p class="work">I worked on supervised fine-tuning and reinforcement learning for video models that locate events.</p>
+    <details><summary>Details</summary><p>I co-developed data and annotation pipelines for training and evaluating video models.</p><p>Mentored by <a href="https://lxtgh.github.io/">Xiangtai Li</a>.</p></details>
+  </article>
+ </div>
+ </div>
+</section>
+<section id="education" aria-labelledby="education-title">
+  <h2 id="education-title">Education</h2>
+  <div class="career-list">
+    <article class="career-card active"><div class="insignia westlake-logo"><img alt="" src="/assets/logos/westlake-logo.png" loading="lazy"></div>
+      
+      <div class="career-meta">
+        <time>Sep 2026 – Present</time>
+      </div>
+      <div>
+        <h3>Westlake University</h3>
+        <p class="career-role">PhD Student in Artificial Intelligence</p>
+        <p class="career-mentor">Advisor: <a href="https://ethliup.github.io/">Peidong Liu</a></p>
+      </div>
+    </article>
+    <article class="career-card inactive"><div class="insignia whu-logo"><img alt="" src="/assets/logos/whu-logo.png" loading="lazy"></div>
+      
+      <div class="career-meta">
+        <time>Sep 2023 – Jun 2026</time>
+      </div>
+      <div>
+        <h3>Wuhan University</h3>
+        <p class="career-role">Master in Pattern Recognition and Intelligent Systems</p>
+        <p class="career-mentor">Advisor: <a href="https://gpcv.whu.edu.cn/">Prof. Shunping Ji</a></p>
+      </div>
+    </article>
+    <article class="career-card inactive"><div class="insignia whu-logo"><img alt="" src="/assets/logos/whu-logo.png" loading="lazy"></div>
+      
+      <div class="career-meta">
+        <time>Sep 2019 – Jun 2023</time>
+      </div>
+      <div>
+        <h3>Wuhan University</h3>
+        <p class="career-role">B.S. in Spatial Information and Digital Technology</p>
+      </div>
+    </article>
+  </div>
+</section>
+<section id="contact" aria-labelledby="contact-title">
+  <h2 id="contact-title">Contact</h2>
+  <div>
+    <p>I welcome collaborations on multimodal foundation models and perception for embodied agents. Email is the best way to reach me.</p>
+    <div class="contact-links">
+      <a href="mailto:insomniaaac@qq.com">insomniaaac@qq.com</a>
+      <a href="https://github.com/insomniaaac">github.com/insomniaaac</a>
+      <a href="https://scholar.google.com/citations?user=iR92lkAAAAAJ">Google Scholar</a>
+      <a href="https://www.xiaohongshu.com/user/profile/5f7532f40000000001003847" title="失眠症insomnia">Xiaohongshu / <span lang="zh">小红书</span></a>
+    </div>
+    
+  </div>
+</section>
+</div>
+<section class="wrap index" id="publications">
+ <div class="headline" id="gallery"><h2>Publications</h2><a href="https://scholar.google.com/citations?user=iR92lkAAAAAJ">Google Scholar ↗</a></div>
+ <p class="key"><span>Open a paper to explore it.</span> <span>* Equal contribution</span> <span>† Corresponding author</span></p>
+ <div class="row" data-id="jewam"><a href="#work-jewam">
+    <div class="venue"><i class="mini" aria-hidden="true"></i>ICLR 2027</div>
+    <div><h3><b>JEWAM</b> · Learning to Drive from the Future, Planning Trajectories in One Forward Pass</h3><p class="authors">Chengrui Dong, <span class="me">Qi Xu</span>, Peidong Liu</p></div>
+    <i aria-hidden="true">→</i></a><div class="paper-links"><a href="https://openreview.net/forum?id=SNIGyRYB8i">OpenReview</a></div></div><div class="row" data-id="mogefi"><a href="#work-mogefi">
+    <div class="venue"><i class="mini" aria-hidden="true"></i>ICLR 2027</div>
+    <div><h3><b>MoGeFi</b> · Learning Geometric Feedback for Few-Step Human Motion Generation</h3><p class="authors">Chi Wang, Lingzhe Zhao, Haotian Shen, <span class="me">Qi Xu</span>, Dongxu Wei, Jin Liu, Peidong Liu</p></div>
+    <i aria-hidden="true">→</i></a><div class="paper-links"><a href="https://openreview.net/forum?id=wcae0JKDe0">OpenReview</a></div></div><div class="row" data-id="videozero"><a href="#work-videozero">
+    <div class="venue"><i class="mini" aria-hidden="true"></i>ICLR 2027</div>
+    <div><h3><b>VideoZeroBench</b> · Probing the Limits of Video MLLMs with Spatio-Temporal Evidence Verification</h3><p class="authors">Jiahao Meng, Yue Tan, <span class="me">Qi Xu</span>, Haochen Wang, Zhongwei Ren, Weisong Liu, Yuhao Wang, Ray Zhang, Jason Li, Kenny Duan, Yunhai Tong, Ming-Hsuan Yang</p></div>
+    <i aria-hidden="true">→</i></a><div class="paper-links"><a href="https://marinero4972.github.io/projects/VideoZeroBench/">Project</a>
+                <a href="https://arxiv.org/abs/2604.01569">arXiv</a>
+                <a href="https://github.com/marinero4972/VideoZeroBench">Code</a>
+              </div></div><div class="row" data-id="rgbtir"><a href="#work-rgbtir">
+    <div class="venue"><i class="mini" aria-hidden="true"></i>ECCV 2026</div>
+    <div><h3><b>RGB–TIR GS</b> · Physically Grounded Dual-Opacity Gaussian Splatting for Joint RGB-TIR Reconstruction</h3><p class="authors">Jin Liu*, Dabin Leng*, Jiagang Chen, Haodong Li, Jiguang Li, Zhao Huang, Xiaoshuai Zhang, <span class="me">Qi Xu</span><sup>†</sup>, Zhiwen Zheng<sup>†</sup>, Xingru Huang<sup>†</sup></p></div>
+    <i aria-hidden="true">→</i></a><div class="paper-links"><a href="https://eccv.ecva.net/virtual/2026/poster/5920">ECCV</a><a href="https://media.eventhosts.cc/Conferences/ECCV2026/pdfs/14267.pdf">PDF</a></div></div><div class="row" data-id="supir"><a href="#work-supir">
+    <div class="venue"><i class="mini" aria-hidden="true"></i>ECCV 2026</div>
+    <div><h3><b>SupIR-GS</b> · Thermal Infrared Super-Resolution Novel View Synthesis with Imaging-Calibrated 3D Gaussian Splatting</h3><p class="authors">Jin Liu*, Haodong Li*, Jiagang Chen, Dabin Leng, Jiguang Li, Zhao Huang, Xiaoshuai Zhang, <span class="me">Qi Xu</span><sup>†</sup>, Zhiwen Zheng<sup>†</sup>, Xingru Huang<sup>†</sup></p></div>
+    <i aria-hidden="true">→</i></a><div class="paper-links"><a href="https://eccv.ecva.net/virtual/2026/poster/5680">ECCV</a><a href="https://media.eventhosts.cc/Conferences/ECCV2026/pdfs/12210.pdf">PDF</a></div></div><div class="row" data-id="hici"><a href="#work-hici">
+    <div class="venue"><i class="mini" aria-hidden="true"></i>ICML 2026</div>
+    <div><h3><b>HiCI</b> · Hierarchical Construction-Integration for Long-Context Attention</h3><p class="authors">Xiangyu Zeng, <span class="me">Qi Xu</span>, Yunke Wang, Chang Xu</p></div>
+    <i aria-hidden="true">→</i></a><div class="paper-links"><a href="https://arxiv.org/abs/2603.20843">arXiv</a>
+                <a href="https://github.com/zengxyyu/HiCI">Code</a>
+              </div></div><div class="row" data-id="omtg"><a href="#work-omtg">
+    <div class="venue"><i class="mini" aria-hidden="true"></i>ICML 2026</div>
+    <div><h3><b>OMTG</b> · Towards One-to-Many Temporal Grounding</h3><p class="authors"><span class="me">Qi Xu*</span>, Yue Tan*, Shihao Chen, Jiahao Meng, Anna Wang, Shunping Ji, Hao Fei, Jason Li</p></div>
+    <i aria-hidden="true">→</i></a><div class="paper-links"><a href="https://insomniaaac.github.io/OMTG/">Project</a>
+                <a href="https://arxiv.org/abs/2606.06294">arXiv</a>
+              </div></div><div class="row" data-id="3drae"><a href="#work-3drae">
+    <div class="venue"><i class="mini" aria-hidden="true"></i>NeurIPS 2026</div>
+    <div><h3><b>3DRAE</b> · Any 3D Scene is Worth 1K Tokens: 3D-Grounded Representation for Scene Generation at Scale</h3><p class="authors">Dongxu Wei*, <span class="me">Qi Xu*</span>, Zhiqi Li, Hangning Zhou, Cong Qiu, Hailong Qin, Mu Yang, Zhaopeng Cui, Peidong Liu</p></div>
+    <i aria-hidden="true">→</i></a><div class="paper-links"><a href="https://wswdx.github.io/3DRAE">Project</a>
+                <a href="https://arxiv.org/abs/2604.11331">arXiv</a>
+                <a href="https://github.com/WU-CVGL/3DRAE">Code</a>
+              </div></div><div class="row" data-id="watch"><a href="#work-watch">
+    <div class="venue"><i class="mini" aria-hidden="true"></i>arXiv 2026</div>
+    <div><h3><b>Watch, Remember, Reason</b> · Human-View Video Understanding with MLLMs</h3><p class="authors">Jiahao Meng, Yue Tan, <span class="me">Qi Xu</span>, Kuan Gao, Weisong Liu, Yanwei Li, Jason Li, Lingdong Kong, Haochen Wang, Qianyu Zhou, Jiangning Zhang, Guangliang Cheng, Yunhai Tong, Lu Qi, Minghsuan Yang</p></div>
+    <i aria-hidden="true">→</i></a><div class="paper-links"><a href="https://arxiv.org/abs/2606.07433">arXiv</a>
+                <a href="https://github.com/marinero4972/Awesome-HumanView-VideoUnderstanding">GitHub</a>
+              </div></div><div class="row" data-id="emoflow"><a href="#work-emoflow">
+    <div class="venue"><i class="mini" aria-hidden="true"></i>NeurIPS 2025</div>
+    <div><h3><b>E-MoFlow</b> · Learning Egomotion and Optical Flow from Event Data via Implicit Regularization</h3><p class="authors">Wenpu Li, Bangyan Liao, Yi Zhou, <span class="me">Qi Xu</span>, Pian Wan, Peidong Liu</p></div>
+    <i aria-hidden="true">→</i></a><div class="paper-links"><a href="https://akawincent.github.io/EMoFlow/">Project</a>
+                <a href="https://arxiv.org/abs/2510.12753">arXiv</a>
+                <a href="https://github.com/WU-CVGL/E-MoFlow">Code</a>
+              </div></div><div class="row" data-id="siu3r"><a href="#work-siu3r">
+    <div class="venue"><i class="mini" aria-hidden="true"></i>NeurIPS 2025<small>Spotlight</small></div>
+    <div><h3><b>SIU3R</b> · Simultaneous Scene Understanding and 3D Reconstruction Beyond Feature Alignment</h3><p class="authors"><span class="me">Qi Xu*</span>, Dongxu Wei*, Lingzhe Zhao, Wenpu Li, Zhangchi Huang, Shunping Ji, Peidong Liu</p></div>
+    <i aria-hidden="true">→</i></a><div class="paper-links"><a href="https://insomniaaac.github.io/siu3r/">Project</a>
+                <a href="https://arxiv.org/abs/2507.02705">arXiv</a>
+                <a href="https://github.com/WU-CVGL/SIU3R">Code</a>
+              </div></div>
+</section>
+<section class="wrap" id="writing"><h2><a href="/blog/">Writing</a></h2><div><a class="entry" href="/blog/counting-moments/"><time>2026-12-28</time>
+    <div><h3>When 90% overlap misses an event</h3><span>What a short gap between two video moments tells us about temporal grounding.</span></div><b>→</b></a><a class="side" href="https://insomniaaac.github.io/BigBenchGen/">Side project · BigBenchGen ↗</a></div></section>
+<section id="home"><div class="wrap">
+ <p class="folio">After hours &nbsp; / &nbsp; Qi &amp; Beta</p>
+ <h2>Life comes first.</h2>
+ <p>A few more lines of code. Beta, asleep by the lamp.</p>
+ <figure><img src="/assets/stills/night.png" loading="lazy" alt="Pixel illustration of Qi coding by lamplight while Beta sleeps on the desk."><canvas width="384" height="184" aria-hidden="true"></canvas></figure>
+ <div class="endbar"><button hidden>Pause</button></div>
+ </div></section>
+<dialog aria-labelledby="detail-title">
+  <div class="sheet"><div class="sheet-top"><span id="detail-title">Research detail</span><div class="linksheet"><button class="dismiss">← Back</button><button id="share">Copy link</button></div></div>
+    
+    <article class="paper" data-paper="jewam" hidden data-short="JEWAM" data-venue="ICLR 2027">
+  <div class="paper-body">
+   <h3 tabindex="-1">Learning to Drive from the Future, Planning Trajectories in One Forward Pass</h3>
+   <p class="authors">Chengrui Dong, <span class="me">Qi Xu</span>, Peidong Liu</p>
+   <p class="contribution">JEWAM learns to predict future states during training, then plans a full driving trajectory in one forward pass using only the action branch.</p>
+   <div class="paper-links"><a href="https://openreview.net/forum?id=SNIGyRYB8i">OpenReview</a></div>
+  </div>
+  <div class="studio" data-studio="jewam"></div>
+</article>
+<article class="paper" data-paper="mogefi" hidden data-short="MoGeFi" data-venue="ICLR 2027">
+  <div class="paper-body">
+   <h3 tabindex="-1">MoGeFi: Learning Geometric Feedback for Few-Step Human Motion Generation</h3>
+   <p class="authors">Chi Wang, Lingzhe Zhao, Haotian Shen, <span class="me">Qi Xu</span>, Dongxu Wei, Jin Liu, Peidong Liu</p>
+   <p class="contribution">MoGeFi feeds geometric errors back into a few-step motion generator to guide joints toward target positions.</p>
+   <div class="paper-links"><a href="https://openreview.net/forum?id=wcae0JKDe0">OpenReview</a></div>
+  </div>
+  <div class="studio" data-studio="mogefi"></div>
+</article>
+<article class="paper" data-paper="videozero" hidden data-short="VideoZeroBench" data-venue="ICLR 2027">
+  <div class="paper-body">
+   <h3 tabindex="-1">VideoZeroBench: Probing the Limits of Video MLLMs with Spatio-Temporal Evidence Verification</h3>
+   <p class="authors"><a href="https://marinero4972.github.io/">Jiahao Meng</a>, <a href="https://tangent0308.github.io/">Yue Tan</a>, <span class="me">Qi Xu</span>, <a href="https://haochen-wang409.github.io/">Haochen Wang</a>, <a href="https://maverickren.github.io/MyProfile.github.io/">Zhongwei Ren</a>, <a href="https://scholar.google.com.hk/citations?user=a20rvfAAAAAJ">Weisong Liu</a>, <a href="https://scholar.google.com/citations?user=aIX6QCQAAAAJ&amp;hl=zh-CN">Yuhao Wang</a>, Ray Zhang, Jason Li, <a href="https://kennymckormick.github.io/">Kenny Duan</a>, <a href="https://scholar.google.com/citations?user=T4gqdPkAAAAJ">Yunhai Tong</a>, <a href="https://scholar.google.com/citations?user=p9-ohHsAAAAJ&amp;hl=zh-CN&amp;oi=ao">Ming-Hsuan Yang</a></p>
+   <p class="contribution">VideoZeroBench checks whether a model can support a video answer with the right time intervals and locations in the frame.</p>
+   <div class="paper-links"><a href="https://marinero4972.github.io/projects/VideoZeroBench/">Project</a>
+                <a href="https://arxiv.org/abs/2604.01569">arXiv</a>
+                <a href="https://github.com/marinero4972/VideoZeroBench">Code</a>
+              <a href="/assets/teasers/videozerobench.png">Original teaser</a></div>
+  </div>
+  <figure class="lab" data-demo="videozero" aria-label="Evidence ladder">
+    <figcaption>Evidence ladder</figcaption>
+    <div class="interactive"><p>Enable JavaScript to explore this figure.</p></div>
+  </figure>
+</article>
+<article class="paper" data-paper="rgbtir" hidden data-short="RGB–TIR GS" data-venue="ECCV 2026">
+  <div class="paper-body">
+   <h3 tabindex="-1">Physically Grounded Dual-Opacity Gaussian Splatting for Joint RGB-TIR Reconstruction</h3>
+   <p class="authors">Jin Liu*, Dabin Leng*, Jiagang Chen, Haodong Li, Jiguang Li, Zhao Huang, Xiaoshuai Zhang, <span class="me">Qi Xu</span><sup>†</sup>, Zhiwen Zheng<sup>†</sup>, Xingru Huang<sup>†</sup></p>
+   <p class="contribution">Separate opacity fields let the same 3D scene model account for differences in visibility between color and thermal images.</p>
+   <div class="paper-links"><a href="https://eccv.ecva.net/virtual/2026/poster/5920">ECCV</a><a href="https://media.eventhosts.cc/Conferences/ECCV2026/pdfs/14267.pdf">PDF</a></div>
+  </div>
+  <figure class="lab" data-demo="rgbtir" aria-label="Cross-spectral visibility">
+    <figcaption>Cross-spectral visibility</figcaption>
+    <div class="interactive"><p>Enable JavaScript to explore this figure.</p></div>
+  </figure>
+</article>
+<article class="paper" data-paper="supir" hidden data-short="SupIR-GS" data-venue="ECCV 2026">
+  <div class="paper-body">
+   <h3 tabindex="-1">SupIR-GS: Thermal Infrared Super-Resolution Novel View Synthesis with Imaging-Calibrated 3D Gaussian Splatting</h3>
+   <p class="authors">Jin Liu*, Haodong Li*, Jiagang Chen, Dabin Leng, Jiguang Li, Zhao Huang, Xiaoshuai Zhang, <span class="me">Qi Xu</span><sup>†</sup>, Zhiwen Zheng<sup>†</sup>, Xingru Huang<sup>†</sup></p>
+   <p class="contribution">SupIR-GS models thermal image degradation to render sharper views of a scene from low-resolution infrared inputs.</p>
+   <div class="paper-links"><a href="https://eccv.ecva.net/virtual/2026/poster/5680">ECCV</a><a href="https://media.eventhosts.cc/Conferences/ECCV2026/pdfs/12210.pdf">PDF</a></div>
+  </div>
+  <figure class="lab" data-demo="supir" aria-label="Thermal sampling">
+    <figcaption>Thermal sampling</figcaption>
+    <div class="interactive"><p>Enable JavaScript to explore this figure.</p></div>
+  </figure>
+</article>
+<article class="paper" data-paper="hici" hidden data-short="HiCI" data-venue="ICML 2026">
+  <div class="paper-body">
+   <h3 tabindex="-1">HiCI: Hierarchical Construction-Integration for Long-Context Attention</h3>
+   <p class="authors"><a href="https://zengxyyu.github.io/">Xiangyu Zeng</a>, <span class="me">Qi Xu</span>, <a href="https://yunke-wang.github.io/">Yunke Wang</a>, <a href="http://changxu.xyz/">Chang Xu</a></p>
+   <p class="contribution">HiCI uses hierarchical attention to extend the context of LLaMA-2 7B from 4K to 100K tokens with less than 5.5% additional parameters.</p>
+   <div class="paper-links"><a href="https://arxiv.org/abs/2603.20843">arXiv</a>
+                <a href="https://github.com/zengxyyu/HiCI">Code</a>
+              <a href="/assets/teasers/hici.png">Original teaser</a></div>
+  </div>
+  <figure class="lab" data-demo="hici" aria-label="HiCI / Information flow">
+    <figcaption>HiCI / Information flow</figcaption>
+    <div class="interactive"><p>Enable JavaScript to explore this figure.</p></div>
+  </figure>
+</article>
+<article class="paper" data-paper="omtg" hidden data-short="OMTG" data-venue="ICML 2026">
+  <div class="paper-body">
+   <h3 tabindex="-1">Towards One-to-Many Temporal Grounding</h3>
+   <p class="authors"><span class="me">Qi Xu*</span>, <a href="https://tangent0308.github.io/">Yue Tan*</a>, Shihao Chen, <a href="https://marinero4972.github.io/">Jiahao Meng</a>, <a href="https://sites.google.com/view/anranwang/home">Anna Wang</a>, <a href="https://gpcv.whu.edu.cn/">Shunping Ji</a>, <a href="https://haofei.vip/">Hao Fei</a>, <a href="https://lxtgh.github.io/">Jason Li</a></p>
+   <p class="contribution">OMTG trains video models on 56K examples to find every interval that matches a query. Its evaluation checks both the timing and the number of events.</p>
+   <div class="paper-links"><a href="https://insomniaaac.github.io/OMTG/">Project</a>
+                <a href="https://arxiv.org/abs/2606.06294">arXiv</a>
+              <a href="/assets/teasers/omtg.png">Original teaser</a><a href="/blog/counting-moments/">Research note</a><a href="#play">Counting game</a></div>
+  </div>
+  <div class="studio" data-studio="omtg"></div><details class="legacy"><summary>More examples · original project figure</summary><figure class="lab" data-demo="omtg" aria-label="One query, many moments">
+    <figcaption>One query, many moments</figcaption>
+    <div class="interactive"><p>Enable JavaScript to explore this figure.</p></div>
+  </figure></details>
+  <details id="play"><summary>Counting game · Can you spot every bounce?</summary><div class="game">
+   <a class="game-paper" href="#work-omtg">Read the OMTG paper →</a><div class="game-head"><span>Counting events</span><span>Illustration · 3.6 s</span></div>
    <svg viewBox="0 0 600 228" class="court" aria-label="Illustrative ball bouncing on a floor" role="img">
      <defs><radialGradient id="gold" cx=".34" cy=".24" r=".74"><stop stop-color="#fffde3"/><stop offset=".36" stop-color="#ffce7d"/><stop offset="1" stop-color="#ff6e4a"/></radialGradient></defs>
      <path d="M0 199H600" stroke="#9395d2"/>
@@ -78,387 +359,73 @@ menu.onclick=()=>navState(menu.getAttribute('aria-expanded')!=='true');document.
    <div class="timebar" aria-hidden="true"><i></i></div>
    <div class="guess"><button class="start">▶ Play</button><span>Touches</span><button data-answer="2">2</button><button data-answer="3">3</button><button data-answer="4">4</button><button data-answer="5">5</button></div>
    <div id="answer" aria-live="polite">Press play, then choose a count.</div>
-   <div class="evidence" hidden><label>Inspect the contacts<input aria-label="Time in experiment" type="range" min="0" max="360" value="0"></label><p>A timestamp gives the <em>when</em>. The box adds the <em>where</em>. <a href="#work-videozero">Try VideoZeroBench ↗</a></p></div>
-  </div>
- </div>
-</section>
-<section class="wrap index" id="publications">
- <p class="folio">Publications &nbsp; / &nbsp; 2025–27</p>
- <div class="headline"><h2>Paper <em>index</em></h2><a href="https://scholar.google.com/citations?user=iR92lkAAAAAJ">Google Scholar ↗</a></div>
- <p class="key">Select a title to explore the work. &nbsp; * Equal contribution &nbsp; † Corresponding author</p>
- <div class="row" data-id="omtg"><a href="#work-omtg"><span>ICML 2026</span>Towards One-to-Many Temporal Grounding<i>↗</i></a><div class="paper-links">
-                <a href="https://insomniaaac.github.io/OMTG/">Project</a>
-                <a href="https://arxiv.org/abs/2606.06294">ArXiv</a>
-              <a href="/assets/teasers/omtg.png">Original teaser</a></div></div><div class="row" data-id="3drae"><a href="#work-3drae"><span>NeurIPS 2026</span>Any 3D Scene is Worth 1K Tokens: 3D-Grounded Representation for Scene Generation at Scale<i>↗</i></a><div class="paper-links">
-                <a href="https://wswdx.github.io/3DRAE">Project</a>
-                <a href="https://arxiv.org/abs/2604.11331">ArXiv</a>
+   <div class="evidence" hidden><label>Inspect the contacts<input aria-label="Time in experiment" type="range" min="0" max="360" value="0"></label><p>A timestamp gives the <em>when</em>. The box adds the <em>where</em>. <a href="#work-videozero">Explore VideoZeroBench →</a></p></div>
+  </div></details>
+</article>
+<article class="paper" data-paper="3drae" hidden data-short="3DRAE" data-venue="NeurIPS 2026">
+  <div class="paper-body">
+   <h3 tabindex="-1">Any 3D Scene is Worth 1K Tokens: 3D-Grounded Representation for Scene Generation at Scale</h3>
+   <p class="authors"><a href="https://wswdx.github.io/">Dongxu Wei*</a>, <span class="me">Qi Xu*</span>, <a href="https://lizhiqi49.github.io/">Zhiqi Li</a>, Hangning Zhou, Cong Qiu, Hailong Qin, Mu Yang, Zhaopeng Cui, <a href="https://ethliup.github.io/">Peidong Liu</a></p>
+   <p class="contribution">3DRAE encodes a variable number of views into a fixed set of 3D tokens. A diffusion transformer generates a scene in that space, and a decoder renders it from different camera poses.</p>
+   <div class="paper-links"><a href="https://wswdx.github.io/3DRAE">Project</a>
+                <a href="https://arxiv.org/abs/2604.11331">arXiv</a>
                 <a href="https://github.com/WU-CVGL/3DRAE">Code</a>
-              <a href="/assets/teasers/3drae.mp4">Original teaser</a></div></div><div class="row" data-id="siu3r"><a href="#work-siu3r"><span>NeurIPS 2025</span>SIU3R: Simultaneous Scene Understanding and 3D Reconstruction Beyond Feature Alignment<i>↗</i></a><div class="paper-links">
-                <a href="https://insomniaaac.github.io/siu3r/">Project</a>
-                <a href="https://arxiv.org/abs/2507.02705">ArXiv</a>
-                <a href="https://github.com/WU-CVGL/SIU3R">Code</a>
-              <a href="/assets/teasers/siu3r.png">Original teaser</a></div></div><div class="row" data-id="videozero"><a href="#work-videozero"><span>ICLR 2027</span>VideoZeroBench: Probing the Limits of Video MLLMs with Spatio-Temporal Evidence Verification<i>↗</i></a><div class="paper-links">
-                <a href="https://marinero4972.github.io/projects/VideoZeroBench/">Project</a>
-                <a href="https://arxiv.org/abs/2604.01569">ArXiv</a>
-                <a href="https://github.com/marinero4972/VideoZeroBench">Code</a>
-              <a href="/assets/teasers/videozerobench.png">Original teaser</a></div></div><div class="row" data-id="watch"><a href="#work-watch"><span>arXiv 2026</span>Watch, Remember, Reason: Human-View Video Understanding with MLLMs<i>↗</i></a><div class="paper-links">
-                <a href="https://arxiv.org/abs/2606.07433">ArXiv</a>
-                <a href="https://github.com/marinero4972/Awesome-HumanView-VideoUnderstanding">GitHub</a>
-              <a href="/assets/teasers/watch_remember_rason.png">Original teaser</a></div></div><div class="row" data-id="hici"><a href="#work-hici"><span>ICML 2026</span>HiCI: Hierarchical Construction-Integration for Long-Context Attention<i>↗</i></a><div class="paper-links">
-                <a href="https://arxiv.org/abs/2603.20843">ArXiv</a>
-                <a href="https://github.com/zengxyyu/HiCI">Code</a>
-              <a href="/assets/teasers/hici.png">Original teaser</a></div></div><div class="row" data-id="supir"><a href="#work-supir"><span>ECCV 2026</span>SupIR-GS: Thermal Infrared Super-Resolution Novel View Synthesis with Imaging-Calibrated 3D Gaussian Splatting<i>↗</i></a><div class="paper-links">
-                <a href="https://eccv.ecva.net/virtual/2026/poster/5680">ECCV</a>
-              </div></div><div class="row" data-id="rgbtir"><a href="#work-rgbtir"><span>ECCV 2026</span>Physically Grounded Dual-Opacity Gaussian Splatting for Joint RGB-TIR Reconstruction<i>↗</i></a><div class="paper-links">
-                <a href="https://eccv.ecva.net/virtual/2026/poster/5920">ECCV</a>
-              </div></div><div class="row" data-id="emoflow"><a href="#work-emoflow"><span>NeurIPS 2025</span>E-MoFlow: Learning Egomotion and Optical Flow from Event Data via Implicit Regularization<i>↗</i></a><div class="paper-links">
-                <a href="https://akawincent.github.io/EMoFlow/">Project</a>
-                <a href="https://arxiv.org/abs/2510.12753">ArXiv</a>
-                <a href="https://github.com/WU-CVGL/E-MoFlow">Code</a>
-              <a href="/assets/teasers/emoflow.png">Original teaser</a></div></div>
-</section>
-<section class="wrap" id="writing"><div class="headline"><h2>Research <em>notes</em></h2><a href="/blog/">All writing ↗</a></div><a class="entry" href="/blog/counting-moments/"><time>2026-12-28</time>
-    <div><h3>When 90% overlap misses an event</h3><span>What a short gap between two video moments tells us about temporal grounding.</span></div><b>↗</b></a></section>
-<div class="wrap profile"><section class="section compact-section" id="biography" aria-labelledby="biography-title">
-        <div class="section-title">
-          <h2 id="biography-title">Research Experience</h2>
-        </div>
-        <div class="experience-list">
-          <article class="experience-item">
-            <div class="logo-frame logo-frame-wide">
-              <img src="/assets/logos/dots.png" alt="dots studio logo">
-            </div>
-            <div>
-              <time datetime="2026-10">Oct 2026 – Present</time>
-              <h3>rednote, <a href="https://studio.dots.ai/">dots</a> Foundation Model Team</h3>
-              <p class="experience-role">Talent Program Intern</p>
-              <ul>
-                <li>I contribute to large-scale, multi-stage <strong>supervised fine-tuning (SFT)</strong> for a unified foundation model using a mix of training data from multiple domains.</li>
-              </ul>
-            </div>
-          </article>
-          <article class="experience-item">
-            <div class="logo-frame logo-frame-wide">
-              <img src="/assets/logos/bytedance-color.png" alt="ByteDance logo">
-            </div>
-            <div>
-              <time>Aug 2026 – Nov 2026</time>
-              <h3>ByteDance · Seed Model MaaS</h3>
-              <p class="experience-role">The team was formerly part of Volcano Engine.</p>
-              <p class="experience-role">Former Research Intern · Mentored by Ke Wang and <a href="https://scholar.google.com/citations?user=tQ7-4r0AAAAJ&amp;hl=zh-CN">Xiongcai Luo</a></p>
-              <ul>
-                <li>Designed and scaled <strong>synthetic data pipelines</strong> for the <strong>embodied captioning</strong> and <strong>Doubao automotive</strong> projects.</li>
-                <li>Contributed to <strong>Doubao-Seed-Embodied-Caption</strong> model training.</li>
-              </ul>
-            </div>
-          </article>
-          <article class="experience-item">
-            <div class="logo-frame logo-frame-wide">
-              <img src="/assets/logos/tiktok.png" alt="TikTok logo">
-            </div>
-            <div>
-              <time>Sep 2025 - Mar 2026</time>
-              <h3>ByteDance, TikTok Global Live</h3>
-              <p class="experience-role">Research Intern, LLM Strategy · Mentored by <a href="https://lxtgh.github.io/">Xiangtai Li</a></p>
-              <ul>
-                <li>Co-developed <strong>video MLLMs for temporal grounding</strong>, focusing on <strong>SFT/RL post-training</strong>, reward design, and evaluation.</li>
-                <li>Built <strong>multimodal training data and annotation pipelines</strong> for temporally grounded video understanding.</li>
-              </ul>
-            </div>
-          </article>
-        </div>
-        <div class="section-title">
-          <h2>Education</h2>
-        </div>
-        <div class="career-list">
-          <article class="career-card active">
-            <div class="logo-frame">
-              <img src="/assets/logos/westlake-logo.png" alt="Westlake University logo">
-            </div>
-            <div class="career-meta">
-              <time>Sep 2026 - Present</time>
-            </div>
-            <div>
-              <h3>Westlake University</h3>
-              <p class="career-role">PhD Student in Artificial Intelligence</p>
-              <p class="career-mentor">Advisor: <a href="https://ethliup.github.io/">Peidong Liu</a></p>
-            </div>
-          </article>
-
-          <article class="career-card inactive">
-            <div class="logo-frame">
-              <img src="/assets/logos/whu-logo.png" alt="Wuhan University logo">
-            </div>
-            <div class="career-meta">
-              <time>Sep 2023 - Jun 2026</time>
-            </div>
-            <div>
-              <h3>Wuhan University</h3>
-              <p class="career-role">Master in Pattern Recognition and Intelligent Systems</p>
-              <p class="career-mentor">Advisor: <a href="https://gpcv.whu.edu.cn/">Prof. Shunping Ji</a></p>
-            </div>
-          </article>
-
-          <article class="career-card inactive">
-            <div class="logo-frame">
-              <img src="/assets/logos/whu-logo.png" alt="Wuhan University logo">
-            </div>
-            <div class="career-meta">
-              <time>Sep 2019 - Jun 2023</time>
-            </div>
-            <div>
-              <h3>Wuhan University</h3>
-              <p class="career-role">B.S. in Spatial Information and Digital Technology</p>
-            </div>
-          </article>
-        </div>
-      </section>
-<section class="section compact-section" aria-labelledby="news-title">
-        <div class="section-title">
-          <h2 id="news-title">News</h2>
-        </div>
-        <div class="news-list">
-          <article>
-            <time datetime="2026-12">Dec 2026</time>
-            <p>Three papers were accepted to <strong>ICLR 2027</strong> — <a href="#work-videozero">VideoZeroBench</a>, <a href="https://ethliup.github.io/#Wang2027ICLRMoGeFi">MoGeFi</a>, and <a href="https://ethliup.github.io/#Dong2027ICLR">Learning to Drive from the Future, Planning Trajectories in One Forward Pass</a>.</p>
-          </article>
-          <article>
-            <time>2026</time>
-            <p><strong>VideoZeroBench</strong> was released with code and data for evidence-grounded long-video evaluation.</p>
-          </article>
-          <article>
-            <time>2026</time>
-            <p><a href="#work-3drae">Any 3D Scene is Worth 1K Tokens</a> (3DRAE) was accepted to <strong>NeurIPS 2026</strong>.</p>
-          </article>
-          <article>
-            <time>2026</time>
-            <p>Two advised-student papers were accepted to ECCV 2026.</p>
-          </article>
-          <article>
-            <time>2026</time>
-            <p><strong>Watch, Remember, Reason</strong> was released on arXiv.</p>
-          </article>
-          <article>
-            <time>2026</time>
-            <p><strong>HiCI</strong> was accepted to ICML 2026.</p>
-          </article>
-          <article>
-            <time>2026</time>
-            <p><strong>Towards One-to-Many Temporal Grounding</strong> was accepted to ICML 2026.</p>
-          </article>
-          <article>
-            <time>2025</time>
-            <p><strong>SIU3R</strong> received a NeurIPS 2025 Spotlight.</p>
-          </article>
-        </div>
-      </section>
-<section class="section two-column" id="contact" aria-labelledby="contact-title">
-        <div class="section-title">
-          <h2 id="contact-title">Contact</h2>
-        </div>
-        <div>
-          <p>
-            I am open to research conversations and collaborations on multimodal
-            large language models, video understanding, spatio-temporal reasoning,
-            and multimodal data and post-training.
-          </p>
-          <div class="contact-links">
-            <a href="mailto:insomniaaac@qq.com">insomniaaac@qq.com</a>
-            <a href="https://github.com/insomniaaac">github.com/insomniaaac</a>
-            <a href="https://scholar.google.com/citations?user=iR92lkAAAAAJ">Google Scholar</a>
-            <a href="https://www.xiaohongshu.com/user/profile/5f7532f40000000001003847" title="失眠症insomnia">Xiaohongshu / <span lang="zh">小红书</span></a>
-          </div>
-          <aside class="side-project">
-            <a href="https://insomniaaac.github.io/BigBenchGen/">BigBenchGen ↗</a>
-            <span>A little research satire, complete with a Big Bench Index (BBI) for measuring hype.</span>
-          </aside>
-        </div>
-      </section></div>
-<dialog aria-labelledby="detail-title">
-  <div class="sheet"><div class="sheet-top"><span id="detail-title">Research detail</span><button class="dismiss">Close &nbsp; ✕</button></div>
-    <div class="banner"></div>
-    <article class="paper" data-paper="omtg" hidden>
-            <figure class="lab" data-demo="omtg" aria-label="One query, many moments">
-    <figcaption>One query, many moments</figcaption>
-    <div class="interactive"><p>Enable JavaScript to explore this figure.</p></div>
-  </figure>
-            <div class="paper-body">
-              <div class="paper-tags" aria-label="Research topic and publication venue">
-                <span class="paper-tag paper-tag-topic">Understanding</span>
-                <span class="paper-tag paper-tag-venue">ICML 2026</span>
-              </div>
-              <h3 tabindex="-1">Towards One-to-Many Temporal Grounding</h3>
-              <p class="authors"><span class="me">Qi Xu*</span>, <a href="https://tangent0308.github.io/">Yue Tan*</a>, Shihao Chen, <a href="https://marinero4972.github.io/">Jiahao Meng</a>, <a href="https://sites.google.com/view/anranwang/home">Anran Wang</a>, <a href="https://gpcv.whu.edu.cn/">Shunping Ji</a>, <a href="https://haofei.vip/">Hao Fei</a>, <a href="https://lxtgh.github.io/">Xiangtai Li</a></p>
-              <p>One query can refer to several moments. OMTG pairs 56K training examples with supervised fine-tuning and reinforcement learning, rewarding both temporal accuracy and the coverage of intermediate captions.</p>
-              <p class="hint">Try the lake clip. Why does a short final appearance change the count? <a href="/blog/counting-moments/">Read the note →</a></p>
-              <div class="paper-links">
-                <a href="https://insomniaaac.github.io/OMTG/">Project</a>
-                <a href="https://arxiv.org/abs/2606.06294">ArXiv</a>
-              <a href="/assets/teasers/omtg.png">Original teaser</a></div>
-            </div>
-          </article>
-<article class="paper" data-paper="3drae" hidden>
-            <figure class="lab" data-demo="3drae" aria-label="3DRAE / Novel views">
+              <a href="/assets/teasers/3drae.mp4">Original teaser</a></div>
+  </div>
+  <figure class="lab" data-demo="3drae" aria-label="3DRAE / Novel views">
     <figcaption>3DRAE / Novel views</figcaption>
     <div class="interactive"><p>Enable JavaScript to explore this figure.</p></div>
   </figure>
-            <div class="paper-body">
-              <div class="paper-tags" aria-label="Research topic and publication venue">
-                <span class="paper-tag paper-tag-topic">Perception</span>
-                <span class="paper-tag paper-tag-venue">NeurIPS 2026</span>
-              </div>
-              <h3 tabindex="-1">Any 3D Scene is Worth 1K Tokens: 3D-Grounded Representation for Scene Generation at Scale</h3>
-              <p class="authors"><a href="https://wswdx.github.io/">Dongxu Wei*</a>, <span class="me">Qi Xu*</span>, <a href="https://lizhiqi49.github.io/">Zhiqi Li</a>, Hangning Zhou, Cong Qiu, Hailong Qin, Mu Yang, Zhaopeng Cui, <a href="https://ethliup.github.io/">Peidong Liu</a></p>
-              <p>3DRAE encodes a variable number of views into a fixed set of 3D tokens. A diffusion transformer generates a scene in that space, and a decoder renders it from different camera poses.</p>
-              <p class="hint">Drag the divider across the projection screen. Switch to “3D scene” to see the camera path alongside the generated view.</p>
-              <div class="paper-links">
-                <a href="https://wswdx.github.io/3DRAE">Project</a>
-                <a href="https://arxiv.org/abs/2604.11331">ArXiv</a>
-                <a href="https://github.com/WU-CVGL/3DRAE">Code</a>
-              <a href="/assets/teasers/3drae.mp4">Original teaser</a></div>
-            </div>
-          </article>
-<article class="paper" data-paper="siu3r" hidden>
-            <figure class="lab" data-demo="siu3r" aria-label="SIU3R / Living room">
-    <figcaption>SIU3R / Living room</figcaption>
-    <div class="interactive"><p>Enable JavaScript to explore this figure.</p></div>
-  </figure>
-            <div class="paper-body">
-              <div class="paper-tags" aria-label="Research topic and publication venue">
-                <span class="paper-tag paper-tag-topic">Perception</span>
-                <span class="paper-tag paper-tag-venue">NeurIPS 2025</span>
-                <span class="paper-tag paper-tag-award">Spotlight</span>
-              </div>
-              <h3 tabindex="-1">SIU3R: Simultaneous Scene Understanding and 3D Reconstruction Beyond Feature Alignment</h3>
-              <p class="authors"><span class="me">Qi Xu*</span>, <a href="https://wswdx.github.io/">Dongxu Wei*</a>, <a href="https://lingzhezhao.github.io/">Lingzhe Zhao</a>, <a href="https://akawincent.github.io/">Wenpu Li</a>, Zhangchi Huang, <a href="https://gpcv.whu.edu.cn/">Shunping Ji</a>, <a href="https://ethliup.github.io/">Peidong Liu</a></p>
-              <p>SIU3R shares a pixel-aligned 3D representation between reconstruction and segmentation. Starting from unposed images, it can identify object categories and individual instances without aligning features to a separate 2D model.</p>
-              <p class="hint">Move the divider over the seats. Switch from Semantic to Instance to see which regions belong to distinct objects.</p>
-              <div class="paper-links">
-                <a href="https://insomniaaac.github.io/siu3r/">Project</a>
-                <a href="https://arxiv.org/abs/2507.02705">ArXiv</a>
-                <a href="https://github.com/WU-CVGL/SIU3R">Code</a>
-              <a href="/assets/teasers/siu3r.png">Original teaser</a></div>
-            </div>
-          </article>
-<article class="paper" data-paper="videozero" hidden>
-            <figure class="lab" data-demo="videozero" aria-label="Evidence ladder">
-    <figcaption>Evidence ladder</figcaption>
-    <div class="interactive"><p>Enable JavaScript to explore this figure.</p></div>
-  </figure>
-            <div class="paper-body">
-              <div class="paper-tags" aria-label="Research topic and publication venue">
-                <span class="paper-tag paper-tag-topic">Understanding</span>
-                <span class="paper-tag paper-tag-venue">ICLR 2027</span>
-              </div>
-              <h3 tabindex="-1">VideoZeroBench: Probing the Limits of Video MLLMs with Spatio-Temporal Evidence Verification</h3>
-              <p class="authors"><a href="https://marinero4972.github.io/">Jiahao Meng</a>, <a href="https://tangent0308.github.io/">Yue Tan</a>, <span class="me">Qi Xu</span>, <a href="https://haochen-wang409.github.io/">Haochen Wang</a>, <a href="https://maverickren.github.io/MyProfile.github.io/">Zhongwei Ren</a>, <a href="https://scholar.google.com.hk/citations?user=a20rvfAAAAAJ">Weisong Liu</a>, <a href="https://scholar.google.com/citations?user=aIX6QCQAAAAJ&amp;hl=zh-CN">Yuhao Wang</a>, Ray Zhang, Jason Li, <a href="https://kennymckormick.github.io/">Kenny Duan</a>, <a href="https://scholar.google.com/citations?user=T4gqdPkAAAAJ">Yunhai Tong</a>, <a href="https://scholar.google.com/citations?user=p9-ohHsAAAAJ&amp;hl=zh-CN&amp;oi=ao">Ming-Hsuan Yang</a></p>
-              <p>A hierarchical long-video QA benchmark that verifies answers with temporal intervals and spatial boxes under a five-level evidence protocol.</p>
-              <div class="paper-links">
-                <a href="https://marinero4972.github.io/projects/VideoZeroBench/">Project</a>
-                <a href="https://arxiv.org/abs/2604.01569">ArXiv</a>
-                <a href="https://github.com/marinero4972/VideoZeroBench">Code</a>
-              <a href="/assets/teasers/videozerobench.png">Original teaser</a></div>
-            </div>
-          </article>
-<article class="paper" data-paper="watch" hidden>
-            <figure class="lab" data-demo="watch" aria-label="Video reasoning">
+</article>
+<article class="paper" data-paper="watch" hidden data-short="Watch, Remember, Reason" data-venue="arXiv 2026">
+  <div class="paper-body">
+   <h3 tabindex="-1">Watch, Remember, Reason: Human-View Video Understanding with MLLMs</h3>
+   <p class="authors"><a href="https://marinero4972.github.io/">Jiahao Meng</a>, <a href="https://tangent0308.github.io/">Yue Tan</a>, <span class="me">Qi Xu</span>, Kuan Gao, <a href="https://scholar.google.com.hk/citations?user=a20rvfAAAAAJ">Weisong Liu</a>, Yanwei Li, <a href="https://lxtgh.github.io/">Jason Li</a>, Lingdong Kong, <a href="https://haochen-wang409.github.io/">Haochen Wang</a>, Qianyu Zhou, Jiangning Zhang, Guangliang Cheng, <a href="https://scholar.google.com/citations?user=T4gqdPkAAAAJ">Yunhai Tong</a>, Lu Qi, Minghsuan Yang</p>
+   <p class="contribution">This survey examines how video models observe, remember and reason about what people see.</p>
+   <div class="paper-links"><a href="https://arxiv.org/abs/2606.07433">arXiv</a>
+                <a href="https://github.com/marinero4972/Awesome-HumanView-VideoUnderstanding">GitHub</a>
+              <a href="/assets/teasers/watch_remember_rason.png">Original teaser</a></div>
+  </div>
+  <figure class="lab" data-demo="watch" aria-label="Video reasoning">
     <figcaption>Video reasoning</figcaption>
     <div class="interactive"><p>Enable JavaScript to explore this figure.</p></div>
   </figure>
-            <div class="paper-body">
-              <div class="paper-tags" aria-label="Research topic and publication venue">
-                <span class="paper-tag paper-tag-topic">Understanding</span>
-                <span class="paper-tag paper-tag-venue">arXiv 2026</span>
-              </div>
-              <h3 tabindex="-1">Watch, Remember, Reason: Human-View Video Understanding with MLLMs</h3>
-              <p class="authors"><a href="https://marinero4972.github.io/">Jiahao Meng</a>, <a href="https://tangent0308.github.io/">Yue Tan</a>, <span class="me">Qi Xu</span>, Kuan Gao, <a href="https://scholar.google.com.hk/citations?user=a20rvfAAAAAJ">Weisong Liu</a>, Yanwei Li, <a href="https://lxtgh.github.io/">Xiangtai Li</a>, Lingdong Kong, <a href="https://haochen-wang409.github.io/">Haochen Wang</a>, Qianyu Zhou, Jiangning Zhang, Guangliang Cheng, <a href="https://scholar.google.com/citations?user=T4gqdPkAAAAJ">Yunhai Tong</a>, Lu Qi, Minghsuan Yang</p>
-              <p>A human-view survey organizing video MLLM research around watching, remembering, and reasoning for long, multimodal, and knowledge-intensive video understanding.</p>
-              <div class="paper-links">
-                <a href="https://arxiv.org/abs/2606.07433">ArXiv</a>
-                <a href="https://github.com/marinero4972/Awesome-HumanView-VideoUnderstanding">GitHub</a>
-              <a href="/assets/teasers/watch_remember_rason.png">Original teaser</a></div>
-            </div>
-          </article>
-<article class="paper" data-paper="hici" hidden>
-            <figure class="lab" data-demo="hici" aria-label="HiCI / Information flow">
-    <figcaption>HiCI / Information flow</figcaption>
-    <div class="interactive"><p>Enable JavaScript to explore this figure.</p></div>
-  </figure>
-            <div class="paper-body">
-              <div class="paper-tags" aria-label="Research topic and publication venue">
-                <span class="paper-tag paper-tag-topic">Understanding</span>
-                <span class="paper-tag paper-tag-venue">ICML 2026</span>
-              </div>
-              <h3 tabindex="-1">HiCI: Hierarchical Construction-Integration for Long-Context Attention</h3>
-              <p class="authors"><a href="https://zengxyyu.github.io/">Xiangyu Zeng</a>, <span class="me">Qi Xu</span>, <a href="https://yunke-wang.github.io/">Yunke Wang</a>, <a href="http://changxu.xyz/">Chang Xu</a></p>
-              <p>Efficient long-context modeling with hierarchical attention, extending LLaMA-2 to 100K tokens with only 5.5% additional parameters.</p>
-              <div class="paper-links">
-                <a href="https://arxiv.org/abs/2603.20843">ArXiv</a>
-                <a href="https://github.com/zengxyyu/HiCI">Code</a>
-              <a href="/assets/teasers/hici.png">Original teaser</a></div>
-            </div>
-          </article>
-<article class="paper" data-paper="supir" hidden>
-            <figure class="lab" data-demo="supir" aria-label="Thermal sampling">
-    <figcaption>Thermal sampling</figcaption>
-    <div class="interactive"><p>Enable JavaScript to explore this figure.</p></div>
-  </figure>
-            <div class="paper-body">
-              <div class="paper-tags" aria-label="Publication venue and authorship">
-                <span class="paper-tag paper-tag-venue">ECCV 2026</span>
-                <span class="paper-tag paper-tag-corresponding">Corresponding Author</span>
-              </div>
-              <h3 tabindex="-1">SupIR-GS: Thermal Infrared Super-Resolution Novel View Synthesis with Imaging-Calibrated 3D Gaussian Splatting</h3>
-              <p class="authors">Jin Liu, Haodong Li, Jiagang Chen, Dabin leng, Jiguang Li, Zhao Huang, Xiaoshuai Zhang, <span class="me">Qi Xu</span><sup>†</sup>, Zhiwen Zheng, Xingru Huang<sup>†</sup></p>
-              <p>Reconstructs high-resolution 3D thermal scenes from low-resolution inputs via physics-informed degradation modeling.</p>
-              <div class="paper-links">
-                <a href="https://eccv.ecva.net/virtual/2026/poster/5680">ECCV</a>
-              </div>
-            </div>
-          </article>
-<article class="paper" data-paper="rgbtir" hidden>
-            <figure class="lab" data-demo="rgbtir" aria-label="Cross-spectral visibility">
-    <figcaption>Cross-spectral visibility</figcaption>
-    <div class="interactive"><p>Enable JavaScript to explore this figure.</p></div>
-  </figure>
-            <div class="paper-body">
-              <div class="paper-tags" aria-label="Publication venue and authorship">
-                <span class="paper-tag paper-tag-venue">ECCV 2026</span>
-                <span class="paper-tag paper-tag-corresponding">Corresponding Author</span>
-              </div>
-              <h3 tabindex="-1">Physically Grounded Dual-Opacity Gaussian Splatting for Joint RGB-TIR Reconstruction</h3>
-              <p class="authors">Jin Liu, Dabin leng, Jiagang Chen, Haodong Li, Jiguang Li, Zhao Huang, Xiaoshuai Zhang, Zhiwen Zheng, Xingru Huang<sup>†</sup>, <span class="me">Qi Xu</span><sup>†</sup></p>
-              <p>A unified RGB-TIR reconstruction framework resolving cross-spectral visibility conflicts through thermal field modeling.</p>
-              <div class="paper-links">
-                <a href="https://eccv.ecva.net/virtual/2026/poster/5920">ECCV</a>
-              </div>
-            </div>
-          </article>
-<article class="paper" data-paper="emoflow" hidden>
-            <figure class="lab" data-demo="emoflow" aria-label="Event alignment">
+</article>
+<article class="paper" data-paper="emoflow" hidden data-short="E-MoFlow" data-venue="NeurIPS 2025">
+  <div class="paper-body">
+   <h3 tabindex="-1">E-MoFlow: Learning Egomotion and Optical Flow from Event Data via Implicit Regularization</h3>
+   <p class="authors"><a href="https://akawincent.github.io/">Wenpu Li</a>, <a href="https://bangyan101.github.io/">Bangyan Liao</a>, <a href="https://sites.google.com/view/zhouyi-joey/home">Yi Zhou</a>, <span class="me">Qi Xu</span>, <a href="https://i.rm2.net/">Pian Wan</a>, <a href="https://ethliup.github.io/">Peidong Liu</a></p>
+   <p class="contribution">E-MoFlow estimates camera motion and optical flow together from event camera data without motion labels.</p>
+   <div class="paper-links"><a href="https://akawincent.github.io/EMoFlow/">Project</a>
+                <a href="https://arxiv.org/abs/2510.12753">arXiv</a>
+                <a href="https://github.com/WU-CVGL/E-MoFlow">Code</a>
+              <a href="/assets/teasers/emoflow.png">Original teaser</a></div>
+  </div>
+  <figure class="lab" data-demo="emoflow" aria-label="Event alignment">
     <figcaption>Event alignment</figcaption>
     <div class="interactive"><p>Enable JavaScript to explore this figure.</p></div>
   </figure>
-            <div class="paper-body">
-              <div class="paper-tags" aria-label="Research topic and publication venue">
-                <span class="paper-tag paper-tag-topic">Perception</span>
-                <span class="paper-tag paper-tag-venue">NeurIPS 2025</span>
-              </div>
-              <h3 tabindex="-1">E-MoFlow: Learning Egomotion and Optical Flow from Event Data via Implicit Regularization</h3>
-              <p class="authors"><a href="https://akawincent.github.io/">Wenpu Li</a>, <a href="https://bangyan101.github.io/">Bangyan Liao</a>, <a href="https://sites.google.com/view/zhouyi-joey/home">Yi Zhou</a>, <span class="me">Qi Xu</span>, <a href="https://i.rm2.net/">Pian Wan</a>, <a href="https://ethliup.github.io/">Peidong Liu</a></p>
-              <p>Unsupervised framework for joint ego-motion and optical flow estimation using implicit neural representations and geometric constraints.</p>
-              <div class="paper-links">
-                <a href="https://akawincent.github.io/EMoFlow/">Project</a>
-                <a href="https://arxiv.org/abs/2510.12753">ArXiv</a>
-                <a href="https://github.com/WU-CVGL/E-MoFlow">Code</a>
-              <a href="/assets/teasers/emoflow.png">Original teaser</a></div>
-            </div>
-          </article>
+</article><article class="paper" data-paper="siu3r" hidden data-short="SIU3R" data-venue="NeurIPS 2025">
+  <div class="paper-body">
+   <h3 tabindex="-1">SIU3R: Simultaneous Scene Understanding and 3D Reconstruction Beyond Feature Alignment</h3>
+   <p class="authors"><span class="me">Qi Xu*</span>, <a href="https://wswdx.github.io/">Dongxu Wei*</a>, <a href="https://lingzhezhao.github.io/">Lingzhe Zhao</a>, <a href="https://akawincent.github.io/">Wenpu Li</a>, Zhangchi Huang, <a href="https://gpcv.whu.edu.cn/">Shunping Ji</a>, <a href="https://ethliup.github.io/">Peidong Liu</a></p>
+   <p class="contribution">SIU3R uses a shared 3D representation to reconstruct scenes and segment objects from images without known camera poses.</p>
+   <div class="paper-links"><a href="https://insomniaaac.github.io/siu3r/">Project</a>
+                <a href="https://arxiv.org/abs/2507.02705">arXiv</a>
+                <a href="https://github.com/WU-CVGL/SIU3R">Code</a>
+              <a href="/assets/teasers/siu3r.png">Original teaser</a></div>
+  </div>
+  <figure class="lab" data-demo="siu3r" aria-label="SIU3R / Living room">
+    <figcaption>SIU3R / Living room</figcaption>
+    <div class="interactive"><p>Enable JavaScript to explore this figure.</p></div>
+  </figure>
+</article>
+
     <div id="companion"><h4>Another scene</h4><figure class="lab" data-demo="meeting" aria-label="SIU3R / Meeting room">
     <figcaption>SIU3R / Meeting room</figcaption>
     <div class="interactive"><p>Enable JavaScript to explore this figure.</p></div>
   </figure></div>
-    <div class="detail-footer"><button class="dismiss">← Return</button><a href="/assets/qixu-cv.pdf">CV ↗</a></div>
+
   </div>
 </dialog></main>
 <footer>Qi Xu · 徐淇 <a href="#top">Back to top ↑</a></footer></body></html>

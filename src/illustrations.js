@@ -1,93 +1,84 @@
-// The six smaller figures are conceptual diagrams. Values do not come from a model.
-const green='#146b61', red='#ba4524', navy='#213539', pale='#bed9d4'
-const box=(x,y,w,h,fill,r=3)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}"/>`
-const dot=(x,y,r,fill)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}"/>`
-const line=(x,y,u,v,c=green)=>`<path d="M${x} ${y}L${u} ${v}" stroke="${c}" stroke-width="1.6" fill="none"/>`
-const label=(x,y,text,c=navy)=>`<text x="${x}" y="${y}" fill="${c}" text-anchor="middle" font-size="13">${text}</text>`
-function ball(i,highlight){
-  const x=i*66+7
-  return box(x,27,57,68,highlight?navy:'#e0eae8')+box(x,80,57,15,highlight?green:pale)
-    +dot(x+28,[70,57,42,51,66,70][i],8,highlight?'#ff9767':red)
+const studies={
+ videozero:['What did the seventh sign say?',['L1','L2','L3','L4','L5'],2,'2604.01569v3#page=2','Fig. 1 · Gemini-3.7-Flash',[
+ '40 with both hints. The green box marks the sign in the supplied key frame.',
+ '40 with only the reference interval. No box is supplied.',
+ '40 without hints. A correct answer alone tells us little about the evidence. Try L4.',
+ 'The predicted interval (red) misses the reference (green) entirely. Temporal IoU is zero.',
+ 'Even given the key frame, the predicted box (red) misses the sign (green). The paper reports vIoU = 0.']],
+ watch:['Where does a video agent do its work?',['Watch','Remember','Reason'],0,'2606.07433','Figs. 2–4 · Selected branches',[
+ ['Localize the relevant moment or region before reading details.','Summarize scenes or segments to cover the whole video.','Match a sound to the visual event that produced it.'],
+ ['Let an agent write and update an external memory.','Cluster events or compress selected frames into an index.','Keep a recent window and retrieve older events as video arrives.'],
+ ['A text-based agent can plan searches and verify an answer.','An agent can zoom into a clip and inspect a region directly.','One forward pass can ground reasoning in timestamps or boxes.']]],
+ hici:['Can the last segment recover an earlier clue?',['Local','Global','Broadcast'],0,'2603.20843','Fig. 1 · Table 4',[
+ 'Each segment pools its own tokens into local slots. The pier segment cannot yet consult the earlier clues.',
+ 'Attention and statistical pooling combine local representations. Follow the highlighted clue into the global slots.',
+ 'Each segment can now attend to its local slots and the global context. The highlighted clue reaches the pier segment.']],
+ emoflow:['Can you focus a moving edge?',['Observed','Half warp','Aligned'],0,'2510.12753','Eqs. 3, 7–8',[]],
+ supir:['Can you recover the outline of Beta’s ears?',['Sensor','Calibrated','Full system'],0,'12210','Table 4 · Indoor',[
+ 'Coarse sampling and fixed-pattern noise blur the edges of the ears. Baseline PSNR is 32.086 dB.',
+ 'Modeling sensor degradation helps separate noise from structure. PhysIR-Cal alone reaches 33.692 dB.',
+ 'The complete system also uses tone adaptation and frequency guidance. Indoor PSNR reaches 34.806 dB.']],
+ rgbtir:['Can I see Beta through glass in both bands?',['Shared opacity','Dual opacity'],0,'14267','Fig. 1 · Table 3',[
+ 'Visible light passes through the pane. Sharing opacity also reveals Beta in thermal, where the glass should block it.',
+ 'The geometry stays fixed. Separate opacities let glass hide Beta in thermal while remaining transparent in RGB.']],
+ '3drae':['Do eight times as many views need more tokens?',['16 views','128 views','Token study'],0,'2604.11331','Fig. 12 · Table 3',[
+ 'Each dot represents one input camera. The encoder summarizes 16 views in 1,024 latent tokens.',
+ 'The orbit is denser, but the token count stays fixed. Figure 12 compares the same scenes at both view counts.',
+ 'Here the view count stays at six. More tokens improve reconstruction PSNR in this comparison.']]
 }
-const illustrations={
-  videozero:{
-    steps:['L1','L2','L3','L4','L5'],start:4,
-    text:['Answer with time and location supplied.','Only the relevant time span is given.',
-      'Answer without hints. Which frame shows the highest point?',
-      'Give the answer and locate its time span.','Also box the evidence within the frame.'],
-    draw:i=>sequence(6,j=>ball(j,i!==2&&j===2))+
-      (i===0||i===4?`<rect x="155" y="30" width="24" height="24" stroke="white" fill="none" stroke-width="2"/>`:'')+
-      line(7,106,394,106,pale)+(i!==2?box(139,103,57,6,red):'')+
-      label(200,132,['Time + box hints','Time hint','No hints','Return time','Return time + box'][i])
-  },
-  watch:{
-    steps:['Watch','Remember','Reason'],start:1,
-    text:['Sample the motion. Sparse frames can skip the peak.',
-      'Keep the launch, peak and landing as a compact memory.',
-      'Compare the retained heights to infer a rise followed by a fall.'],
-    draw:i=>sequence(6,j=>ball(j,!i||[0,2,5].includes(j)))+
-      (i? [0,2,5].map((j,k)=>line(j*66+35,96,136+64*k,116)+box(113+64*k,116,46,19,green)+label(136+64*k,130,['Start','Peak','End'][k],'white')).join(''):'')+
-      (i===2?`<path d="M35 65Q155 -7 365 65" fill="none" stroke="#e78954" stroke-width="3" stroke-dasharray="6 4"/>`:'')
-  },
-  hici:{
-    steps:['Construct','Integrate','Broadcast'],start:1,
-    text:['Local slots pool information within each segment.',
-      'Global slots integrate compressed summaries from across the sequence.',
-      'Each segment can consult its local slots and shared global context.'],
-    draw:i=>sequence(4,j=>{
-      const x=j*97+54
-      return (i?line(x,65,200,30):'')+(i===2?line(200,30,x+26,106,red):'')+
-        sequence(6,k=>line(x-33+13*k,109,x,73,pale)+box(x-37+13*k,106,10,22,k%2?navy:green))+
-        box(x-27,56,54,24,green)+label(x,73,'L'+(j+1),'white')
-    })+(i?box(150,8,100,26,red)+label(200,26,'Global','white'):label(200,27,'Local summaries'))
-  },
-  supir:{
-    steps:['Radiance','Blur','Sensor'],start:2,
-    text:['An idealized warm surface with a sharp edge.',
-      'Thermal diffusion softens the edge, even before sampling.',
-      'Coarse sampling and fixed-pattern noise obscure the underlying boundary.'],
-    draw:i=>{
-      const n=i===2?36:120
-      return sequence(n,j=>{
-        const x=(j+.5)/n
-        const v=(i?1/(1+Math.exp((Math.abs(x-.5)-.23)*36)):Number(Math.abs(x-.5)<.23))
-        const y=Math.min(1,Math.max(0,.11+.76*v+(i===2?.12*Math.sin(j*4):0)))
-        return box(15+j*370/n,12,371/n+.35,60,`hsl(${255+150*y} 82% ${14+67*y}%)`,0)+box(15+j*370/n,128-44*y,371/n,44*y,navy,0)
-      })
-    }
-  },
-  rgbtir:{
-    steps:['Visible','Shared opacity','Dual opacity'],start:2,
-    text:['In this example, visible light passes through a pane.',
-      'Reusing visible opacity lets the background leak through in thermal imaging.',
-      'A separate thermal opacity lets the same pane obscure the background.'],
-    draw:i=>sequence(2,j=>{
-      const x=10+j*200
-      return box(x,8,178,101,j?'#332855':'#a8cdd6')+
-        dot(x+90,57,34,j?'#ffac43':'#d45e35')+box(x+44,18,92,90,j&&i===2?'#8863abf5':'#fff5')+
-        box(x+42,14,4,95,navy)+box(x+136,14,4,95,navy)+label(x+89,132,j?'Thermal':'RGB')
-    })+(i===0?box(208,6,182,106,'#f3f3ec')+label(300,60,'Hidden'):'')
-  },
-  emoflow:{
-    steps:['Events','Partial warp','Aligned'],start:0,
-    text:['A moving edge triggers events at different times. Color encodes time.',
-      'A partial motion estimate narrows the event trails.',
-      'Under the toy translation, compensating the motion aligns the edges.'],
-    draw:i=>sequence(13,t=>sequence(38,j=>{
-      const a=j/38*2*Math.PI
-      return dot(130+70*Math.cos(a)+t*(2-i)*6,68+50*Math.sin(a),2.1,`hsl(${185-14*t} 70% 40%)`)
-    }))+label(200,142,['Observed motion','Half compensation','Full compensation'][i])
+const survey=[['Fine detail','Summary','Audio + video'],['Offline agent','Offline index','Online'],['Text steps','Video tools','Grounded pass']]
+function instrument(root,id){
+ const [question,steps,start,ref,source,answers]=studies[id]
+ const href=ref.length===5?'https://media.eventhosts.cc/Conferences/ECCV2026/pdfs/'+ref+'.pdf':'https://arxiv.org/pdf/'+ref
+ const note={
+  videozero:'Redrawn scene and boxes · Paper times and scores',
+  watch:'Survey map · Examples, not rankings',
+  hici:'Illustrative clues · Paper perplexity, lower is better',
+  supir:'Synthetic heatmaps · Paper averages, not image scores',
+  rgbtir:'Illustrated glass · Average PSNR across scenes',
+  emoflow:'Synthetic translation · Local geometry, no learned flow',
+  '3drae':'Illustrated cameras · Separate project replay below'
+ }[id]
+ root.innerHTML=`<div class="experiment"><h4>${question}</h4><div class="toolbar"></div><svg viewBox="0 0 400 200" aria-hidden="true"></svg><small class="field-label">Sketch · ${fieldbook.captions[id]}</small><div class="tune"></div><div class="readingout" aria-live="polite"></div><div class="caption"><span>${note}</span><a href="${href}">${source} ↗</a></div></div>`
+ const q=s=>root.querySelector(s),stage=q('.toolbar'),tune=q('.tune')
+ let mode=start,val=0
+ function paint(){
+  q('svg').innerHTML=fieldbook.draw(id,mode,val)
+  q('svg').dataset.scene=id
+  let explanation=answers[mode],stat=''
+  if(id==='watch'){explanation=answers[mode][val];stat=steps[mode]+' / '+survey[mode][val]}
+  if(id==='videozero')stat=['Time + box hint','Time hint','No hints','Return an interval','Box the evidence'][mode]
+  if(id==='hici'){
+   const ask=['Who is meeting at the pier?','When is the meeting at the pier?','What color is the boat at the pier?'][val]
+   const reply=['Mira','13:00','Blue'][val]
+   stat=ask+(mode===2?' '+reply:'')
+   explanation+=' PG-19 perplexity at 8K falls from 7.04 without global integration to 6.93 with HiCI.'
   }
+  if(id==='emoflow'){
+   const spread=+(210*Math.abs(1-val/100)).toFixed(1)
+   stat=val+'% compensation · center spread '+spread+' diagram units'
+   explanation=val===100?'Events now coincide at the reference time. E-MoFlow optimizes concentration in an image of warped events.':val>100?'The warp overshoots. Early and late edges swap sides, spreading the events again.':'Early events are cyan, late ones orange. Adjust the warp until the outlines coincide.'
+  }
+  if(id==='3drae')stat=mode===2?'DL3DV · 6 views · '+[18.22,18.76,19.22][val]+' dB PSNR · '+[.324,.301,.281][val]+' LPIPS':steps[mode]+' → 1,024 tokens'
+  if(id==='rgbtir')stat=mode?'Dual only · TIR 32.068 / RGB 21.358 dB':'Baseline · TIR 30.910 / RGB 21.878 dB'
+  if(id==='supir')stat='Indoor SSIM · '+['0.9312','0.9420','0.9455'][mode]
+  q('.readingout').innerHTML='<b>'+stat+'</b><p>'+explanation+'</p>'
+ }
+ choices(stage,steps,i=>{
+  mode=i;tune.innerHTML=''
+  if(id==='emoflow'){
+   val=i*50
+   tune.innerHTML=`<input type="range" aria-label="Motion compensation percentage" min="0" max="150" value="${val}" step="5">`
+   tune.firstChild.oninput=e=>{val=+e.target.value;stage.querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',k*50===val));paint()}
+  }
+  if(id==='watch'||id==='hici'||id==='3drae'&&i===2){
+   choices(tune,id==='watch'?survey[i]:id==='hici'?['Who?','When?','Boat color?']:['256 tokens','512 tokens','1,024 tokens'],j=>{val=j;paint()},id==='hici'?val:0)
+  }else paint()
+ },start)
 }
-function illustrate(root,id){
-  const {steps,start,draw,text}=illustrations[id]
-  root.innerHTML=`<div class="toolbar"></div><svg viewBox="0 0 400 150" aria-hidden="true"></svg><div class="explain" aria-live="polite"></div>`
-  choices(root.querySelector('.toolbar'),steps,i=>{
-    root.querySelector('svg').innerHTML=draw(i)
-    root.querySelector('.explain').textContent=text[i]
-  },start)
-}
-document.querySelectorAll('.lab').forEach(fig=>{
+function illustrate(root,id){instrument(root,id)}
+window.hydrate=scope=>scope.querySelectorAll('.lab:not([data-ready])').forEach(fig=>{
+  fig.dataset.ready=1
   const id=fig.dataset.demo
   const root=fig.querySelector('.interactive')
   if(id==='meeting'||id==='siu3r') scene(root,id==='meeting')
@@ -98,3 +89,5 @@ document.querySelectorAll('.lab').forEach(fig=>{
     illustrate(root,id)
   }
 })
+
+if(document.querySelector('.post'))hydrate(document.querySelector('.post'))

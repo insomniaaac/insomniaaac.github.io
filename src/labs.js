@@ -61,7 +61,7 @@ function scene(root,meeting){
     ${player}
     ${meeting?'':`<div class="inputs"><img src="${asset('in1.jpg')}" alt="Left input"><img src="${asset('in2.jpg')}" alt="Right input"><span>Two input views<br>One shared 3D representation</span></div>`}
     <div class="caption"><span>Project replay</span>
-    <a href="${meeting?'/#work-siu3r':'https://insomniaaac.github.io/siu3r/'}">${meeting?'About SIU3R ↓':'Source ↗'}</a></div>`
+    <a href="https://insomniaaac.github.io/siu3r/">Source ↗</a></div>`
   choices(root.querySelector('.toolbar'),['Semantic','Instance','RGB'],i=>{
     root.querySelector('.base').style.backgroundImage='url('+asset(prefix+['sem','ins','rgb'][i]+'.webp')+')'
     root.querySelector('.scene').classList.toggle('single',i===2)
@@ -73,6 +73,7 @@ function scene(root,meeting){
   })
   wipe(root)
   playback(root,250,meeting?4:18)
+  if(!meeting)alignment(root)
 }
 function generate(root){
   const options=['SEVA','LVSM','ViewCrafter','3D scene','Input']
@@ -89,6 +90,9 @@ function generate(root){
   },2)
   wipe(root)
   playback(root,375,13)
+  const panel=document.createElement('div')
+  root.prepend(panel)
+  instrument(panel,'3drae')
 }
 // Pixel coordinates relative to each filmstrip in a 1050px copy of qualitative.png.
 function moments(root){
@@ -131,4 +135,41 @@ function moments(root){
     render()
   })
   choices(root.querySelector('.methods'),['SFT','RL'],i=>{method=i+1;render()})
+}
+
+// Track one of the two differently colored instance regions in the project replay.
+// Only use the 23 frames after the partial opening reconstruction.
+function alignment(root){
+ const box=document.createElement('section')
+ box.className='experiment align'
+ box.innerHTML=`<h4>Which ottoman is which as the camera turns?</h4><div class="target"></div>${fieldbook.strip("siu3r")}<canvas width="800" height="300" aria-label="Reference and moving camera with a highlighted ottoman"></canvas><div class="pair"><span>Reference · 07</span><span class="camera"></span></div><input type="range" min="2" max="24" value="16" aria-label="Second camera"><div class="surfaces"></div><div class="readingout"><p>The category map groups both ottomans. The instance map separates them. Follow the gold overlay across the two views.</p></div><div class="caption"><span>Project frames · Local color key, approximate edges</span><a href="https://arxiv.org/pdf/2507.02705#page=5">Fig. 4 ↗</a></div>`
+ root.prepend(box)
+ const c=box.querySelector('canvas'),ctx=c.getContext('2d',{willReadFrequently:true}),slider=box.querySelector('input')
+ let object=0,layer=0,ready=false
+ const images=['rgb','ins','sem'].map(name=>{let im=new Image();im.src=asset(name+'.webp');return im})
+ function draw(){
+  if(!ready)return
+  const view=Number(slider.value)
+  fieldbook.stamp(box,'siu3r',{object,view,layer})
+  box.querySelector('.camera').textContent='View · '+String(view).padStart(2,'0')
+  for(const [x,n] of [[0,6],[400,view-1]]){
+   const paint=im=>{const w=im.naturalWidth/6,h=im.naturalHeight/4;ctx.drawImage(im,(n%6)*w,Math.floor(n/6)*h,w,h,x,0,400,300)}
+   paint(images[1])
+   const mask=ctx.getImageData(x,0,400,300).data
+   paint(images[layer])
+   const frame=ctx.getImageData(x,0,400,300),a=frame.data
+   for(let j=0;j<mask.length;j+=4){
+    const r=mask[j],g=mask[j+1],b=mask[j+2]
+    if(object!==2&&b-r>68&&(object===0?b-g>75:g-r>37&&b-g<72)){
+     a[j]=.32*a[j]+173;a[j+1]=.32*a[j+1]+139;a[j+2]=.32*a[j+2]+15
+    }
+   }
+   ctx.putImageData(frame,x,0)
+  }
+  ctx.fillStyle='#183068';ctx.fillRect(398,0,4,300)
+ }
+ choices(box.querySelector('.target'),['Center','Right','No overlay'],i=>{object=i;draw()})
+ choices(box.querySelector('.surfaces'),['RGB','Instances','Categories'],i=>{layer=i;draw()})
+ slider.oninput=draw
+ Promise.all(images.map(im=>im.decode())).then(()=>{ready=true;draw()}).catch(()=>box.replaceChildren('Replay unavailable. See the project link below.'))
 }
